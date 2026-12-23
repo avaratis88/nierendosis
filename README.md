@@ -18,11 +18,11 @@ App: https://avaratis88.github.io/nierendosis/
 2. Menü **⋮** antippen.
 3. **Zum Startbildschirm hinzufügen** bzw. **App installieren**.
 
-## Inhalte einfügen (einmalig)
-1. `nierendosis-inhalte.txt` öffnen, **alles** markieren und kopieren.
-   - iPhone: Datei in „Dateien“ sichern, öffnen, in den Text tippen und halten, **Alles auswählen**, **Kopieren**. Klappt das nicht, unten die Datei auswählen.
-   - Android: Datei in einem Texteditor öffnen, **Alles auswählen**, **Kopieren**.
+## txt einfügen
+1. `nierendosis-inhalte.txt` aufs Handy laden (iPhone: in „Dateien“ sichern).
 2. App **über das Symbol auf dem Home-Bildschirm** öffnen (Browser und Symbol haben auf dem iPhone getrennten Speicher).
-3. In das Textfeld einfügen und **Übernehmen** antippen. Alternativ **Datei auswählen**.
+3. Oben **txt einfügen** antippen, dann **Datei auswählen**.
 
-Neue Inhalte: unter der Liste **Inhalte aktualisieren** antippen und die neue Datei einfügen.
+Alternativ den ganzen Text kopieren und **Aus Zwischenablage einfügen** antippen oder ins Textfeld einfügen und **Übernehmen**.
+
+Neue Inhalte genauso: **txt einfügen**, neue Datei auswählen. Die alte wird ersetzt.

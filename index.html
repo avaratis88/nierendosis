@@ -25,7 +25,7 @@ fieldset{border:0;margin:16px 0 0;padding:0}.seg{display:flex;flex-wrap:wrap;gap
 #out{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:18px;align-items:baseline}#out b{font-size:30px;line-height:1.1}#out div{font-size:14px}
 #msg{margin:10px 0 0;font-size:15px;max-width:80ch}#reset{height:44px;font:inherit;background:none;color:#fff;border:1px solid #ffffff88;border-radius:6px;cursor:pointer;align-self:end}
 h1 a{color:inherit;text-decoration:none}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;width:fit-content;padding:0 14px;border:1px solid #ffffff88;border-radius:6px}summary::before{content:"+";font-size:22px;margin-right:10px}details[open] summary{margin-bottom:16px}details[open] summary::before{content:"–"}
-#out:empty,#msg:empty{display:none}main{padding-block:24px 48px;min-height:60vh}.lead{margin:0 0 20px;max-width:65ch}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0 16px}#hbtn{height:44px;margin-bottom:16px;padding:0 16px;font:inherit;font-weight:700;background:#fff;color:#0b3f8a;border:0;border-radius:6px;cursor:pointer}#hbtn[hidden]{display:none}#file[hidden]{display:none}#out:empty,#msg:empty{display:none}main{padding-block:24px 48px;min-height:60vh}.lead{margin:0 0 20px;max-width:65ch}
 #q{border-color:var(--mut);max-width:460px}
 #az{display:flex;flex-wrap:wrap;margin:14px 0 8px}#az button,#az span{font:inherit;font-weight:700;width:38px;height:44px;border:0;background:none;color:var(--link);display:grid;place-items:center;padding:0;border-radius:6px}#az button{cursor:pointer}#az button.all{width:auto;padding:0 12px}#az button[aria-pressed=true]{background:var(--blue);color:#fff}#az span{color:var(--line);font-weight:400}
 .let{display:grid;grid-template-columns:44px minmax(0,1fr);border-top:1px solid var(--line);padding:8px 0}.let>b{font-size:24px;line-height:44px;color:var(--link)}.let div{display:flex;flex-wrap:wrap;column-gap:22px}.let a{display:flex;align-items:center;min-height:44px;font-size:18px}
@@ -40,7 +40,7 @@ textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--mut);bord
 footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--mut)}footer p{max-width:85ch;margin:0 0 8px}
 @media(max-width:560px){dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:2px}}@media print{header,.back,footer{display:none}}
 </style></head><body>
-<header><div class="in"><h1><a href="#liste">Nierendosis nach Fachinformation</a></h1>
+<header><div class="in"><div class="top"><h1><a href="#liste">Nierendosis nach Fachinformation</a></h1><button type="button" id="hbtn" hidden>txt einfügen</button></div>
 <details id="calc"><summary>Nierenfunktion berechnen</summary>
 <div class="f">
 <div><label for="sex">Geschlecht (Formel)</label><select id="sex"><option value="">Wählen</option><option value="m">männlich</option><option value="w">weiblich</option></select></div>
@@ -61,10 +61,11 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 <main class="in" id="top"><section id="home"><p class="lead">Dosisangaben für Erwachsene mit eingeschränkter Nierenfunktion, je Wirkstoff aus der Fachinformation.</p>
 <h2>Arzneistoffliste</h2><p id="count" class="k"></p><input id="q" type="search" placeholder="Wirkstoff oder Handelsname" aria-label="Suche"><nav id="az" aria-label="Buchstaben"></nav><div id="list"></div></section>
 <article id="det"></article>
-<section id="imp" hidden><h2>Inhalte laden</h2><p>Den kompletten Text aus der Datei <b>nierendosis-inhalte.txt</b> kopieren, hier einfügen und auf „Übernehmen“ tippen. Er bleibt nur auf diesem Gerät gespeichert.</p>
-<textarea id="txt" rows="6" aria-label="Inhalte als Text" autocomplete="off" spellcheck="false"></textarea>
-<p><button type="button" id="apply" class="btn">Übernehmen</button></p>
-<p><label for="file">oder die Datei auswählen</label><input type="file" id="file" accept=".txt,.json,text/plain,application/json"></p>
+<section id="imp" hidden><h2>txt einfügen</h2><p>Die Datei <b>nierendosis-inhalte.txt</b> auswählen. Die Inhalte bleiben nur auf diesem Gerät gespeichert.</p>
+<p><button type="button" id="pick" class="btn">Datei auswählen</button> <button type="button" id="clip" class="btn">Aus Zwischenablage einfügen</button></p>
+<input type="file" id="file" accept=".txt,.json,text/plain,application/json" hidden>
+<p><label for="txt">oder den ganzen Text hier einfügen</label><textarea id="txt" rows="6" autocomplete="off" spellcheck="false"></textarea></p>
+<p><button type="button" id="apply" class="btn">Übernehmen</button> <button type="button" id="cancel" class="btn">Abbrechen</button></p>
 <p id="impmsg" role="status"></p></section>
 <p id="impbar" hidden><button type="button" id="impopen" class="btn">Inhalte aktualisieren</button> <span id="stand" class="k"></span></p></main>
 <footer><div class="in"><p>Nur für Fachpersonal und nur für Erwachsene. Kein Medizinprodukt, keine klinische Validierung. Die Angaben wurden maschinell aus den verlinkten Fachinformationen übernommen und nicht pharmazeutisch gegengeprüft. Vor der Verordnung bitte die Quelle öffnen.</p>
@@ -195,7 +196,7 @@ function use(o){
 }
 function panel(open){
   const has=DRUGS.length>0;
-  $('imp').hidden=!open;$('impbar').hidden=open||!has||!!cur;
+  $('imp').hidden=!open;$('cancel').hidden=!has;if(!open)$('impmsg').textContent='';$('impbar').hidden=open||!has||!!cur;
   if(open){$('home').hidden=$('det').hidden=true}
 }
 function load(t){
@@ -209,7 +210,12 @@ if(WEB){
   try{const t=localStorage.getItem(KEY);if(t)use(parse(t))}catch{}
   $('apply').addEventListener('click',()=>load($('txt').value));
   $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(f)load(await f.text());e.target.value=''});
-  $('impopen').addEventListener('click',()=>{panel(true);scrollTo(0,0)});
+  const openImp=()=>{panel(true);$('imp').scrollIntoView()};
+  $('impopen').addEventListener('click',openImp);
+  $('hbtn').hidden=false;$('hbtn').addEventListener('click',openImp);
+  $('cancel').addEventListener('click',route);
+  $('pick').addEventListener('click',()=>$('file').click());
+  $('clip').addEventListener('click',async()=>{let t='';try{t=await navigator.clipboard.readText()}catch{}if(t)load(t);else $('impmsg').textContent='Zwischenablage nicht lesbar. Bitte den Text ins Feld einfügen oder die Datei auswählen.'});
   navigator.storage?.persist?.();
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 }else refresh();
