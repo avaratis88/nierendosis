@@ -25,7 +25,7 @@ fieldset{border:0;margin:16px 0 0;padding:0}.seg{display:flex;flex-wrap:wrap;gap
 #out{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:18px;align-items:baseline}#out b{font-size:30px;line-height:1.1}#out div{font-size:14px}
 #msg{margin:10px 0 0;font-size:15px;max-width:80ch}#reset{height:44px;font:inherit;background:none;color:#fff;border:1px solid #ffffff88;border-radius:6px;cursor:pointer;align-self:end}
 h1 a{color:inherit;text-decoration:none}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;width:fit-content;padding:0 14px;border:1px solid #ffffff88;border-radius:6px}summary::before{content:"+";font-size:22px;margin-right:10px}details[open] summary{margin-bottom:16px}details[open] summary::before{content:"–"}
-footer summary{border-color:var(--line)}#help{margin-bottom:8px}#help ol{padding-left:20px;max-width:85ch}#hist ul{max-width:85ch}#file[hidden]{display:none}#down{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;font-size:26px;line-height:1;background:var(--blue);color:#fff;border:1px solid #ffffff88;box-shadow:0 2px 8px #0006;cursor:pointer}#down[hidden]{display:none}#imp .btn{margin:0 4px 8px 0}#out:empty,#msg:empty{display:none}main{padding-block:24px 48px;min-height:60vh}.lead{margin:0 0 20px;max-width:65ch}
+footer summary,#help summary{border-color:var(--line)}main>#help{margin:0 0 24px}#help{margin-bottom:8px}#help ol{padding-left:20px;max-width:85ch}#hist ul{max-width:85ch}#file[hidden]{display:none}#down{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;font-size:26px;line-height:1;background:var(--blue);color:#fff;border:1px solid #ffffff88;box-shadow:0 2px 8px #0006;cursor:pointer}#down[hidden]{display:none}#imp .btn{margin:0 4px 8px 0}#out:empty,#msg:empty{display:none}main{padding-block:24px 48px;min-height:60vh}.lead{margin:0 0 20px;max-width:65ch}
 #q{border-color:var(--mut);max-width:460px}
 #az{display:flex;flex-wrap:wrap;margin:14px 0 8px}#az button,#az span{font:inherit;font-weight:700;width:38px;height:44px;border:0;background:none;color:var(--link);display:grid;place-items:center;padding:0;border-radius:6px}#az button{cursor:pointer}#az button.all{width:auto;padding:0 12px}#az button[aria-pressed=true]{background:var(--blue);color:#fff}#az span{color:var(--line);font-weight:400}
 .let{display:grid;grid-template-columns:44px minmax(0,1fr);border-top:1px solid var(--line);padding:8px 0}.let>b{font-size:24px;line-height:44px;color:var(--link)}.let div{display:flex;flex-wrap:wrap;column-gap:22px}.let a{display:flex;align-items:center;min-height:44px;font-size:18px}
@@ -147,7 +147,13 @@ function result(d,s){
 }
 let cur='',letter='';
 // Änderungen an der App selbst (Uhrzeit Europe/Berlin); Inhaltsstände kommen aus VERLAUF
-const APP=[['2026-12-23 14:26','Erste Version der App'],['2026-12-23 15:18','Button „txt einfügen“, Datei oder Zwischenablage'],['2026-12-23 15:28','Neues App-Symbol (Niere)'],['2026-12-23 16:00','„txt einfügen“ nach dem Laden unter der Liste'],['2026-12-23 16:03','Button zum Springen ans Seitenende'],['2026-12-23 19:48','Weißer Button im Kopf entfernt, Update-Historie ergänzt'],['2026-12-23 20:44','Installationsanleitung für iPhone und Android ergänzt']];
+const APP=[['2026-12-23 14:26','Erste Version der App'],['2026-12-23 15:18','Button „txt einfügen“, Datei oder Zwischenablage'],['2026-12-23 15:28','Neues App-Symbol (Niere)'],['2026-12-23 16:00','„txt einfügen“ nach dem Laden unter der Liste'],['2026-12-23 16:03','Button zum Springen ans Seitenende'],['2026-12-23 19:48','Weißer Button im Kopf entfernt, Update-Historie ergänzt'],['2026-12-23 20:44','Installationsanleitung für iPhone und Android ergänzt'],['2026-12-23 20:46','Anleitung steht ganz oben, solange keine txt geladen ist']];
+// Ohne geladene Inhalte steht die Anleitung offen ganz oben, sonst unten im Fuß
+function placeHelp(){
+  const h=$('help'),has=DRUGS.length>0;
+  if(has)$('hist').before(h);else $('top').prepend(h);
+  h.open=!has;
+}
 function history_(){
   $('histl').innerHTML=[...APP,...VERLAUF].sort((a,b)=>b[0].localeCompare(a[0])).map(([t,x])=>`<li>${esc(t.replace(/(\d+)-(\d+)-(\d+) /,'$3.$2.$1, '))} Uhr: ${esc(x)}</li>`).join('');
 }
@@ -206,7 +212,7 @@ function parse(t){
   return o;
 }
 function use(o){
-  DRUGS=o.drugs;PK=o.pk;VERLAUF=(Array.isArray(o.verlauf)?o.verlauf:[]).filter(e=>Array.isArray(e)&&typeof e[0]==='string'&&typeof e[1]==='string');OFFEN=(o.offen||[]).filter(n=>typeof n==='string'&&n);refresh();
+  DRUGS=o.drugs;PK=o.pk;VERLAUF=(Array.isArray(o.verlauf)?o.verlauf:[]).filter(e=>Array.isArray(e)&&typeof e[0]==='string'&&typeof e[1]==='string');OFFEN=(o.offen||[]).filter(n=>typeof n==='string'&&n);refresh();placeHelp();
   $('stand').textContent=o.stand?'Stand der Inhalte: '+o.stand:'';
 }
 function panel(open){
@@ -235,6 +241,7 @@ if(WEB){
 }else refresh();
 history_();
 $('help').hidden=!WEB;
+if(WEB&&!DRUGS.length)placeHelp();
 route();
 }
 </script>
