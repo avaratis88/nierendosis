@@ -67,7 +67,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 <p><label for="txt">oder den ganzen Text hier einfügen</label><textarea id="txt" rows="6" autocomplete="off" spellcheck="false"></textarea></p>
 <p><button type="button" id="apply" class="btn">Übernehmen</button> <button type="button" id="cancel" class="btn">Abbrechen</button></p>
 <p id="impmsg" role="status"></p></section>
-<p id="impbar" hidden><button type="button" id="impopen" class="btn">Inhalte aktualisieren</button> <span id="stand" class="k"></span></p></main>
+<p id="impbar" hidden><button type="button" id="impopen" class="btn">txt einfügen</button> <span id="stand" class="k"></span></p></main>
 <footer><div class="in"><p>Nur für Fachpersonal und nur für Erwachsene. Kein Medizinprodukt, keine klinische Validierung. Die Angaben wurden maschinell aus den verlinkten Fachinformationen übernommen und nicht pharmazeutisch gegengeprüft. Vor der Verordnung bitte die Quelle öffnen.</p>
 <p>„Keine Angabe“ bedeutet, dass die gelesene Fachinformation dazu nichts nennt. Fachinformationen anderer Hersteller können abweichen.</p>
 <p>Formeln: Kreatinin-Clearance nach Cockcroft-Gault, eGFR nach CKD-EPI 2021, Idealgewicht nach Devine, Körperoberfläche nach Mosteller. Eingaben werden nicht gespeichert.</p></div></footer>
@@ -196,7 +196,7 @@ function use(o){
 }
 function panel(open){
   const has=DRUGS.length>0;
-  $('imp').hidden=!open;$('cancel').hidden=!has;if(!open)$('impmsg').textContent='';$('impbar').hidden=open||!has||!!cur;
+  $('imp').hidden=!open;$('cancel').hidden=!has;$('hbtn').hidden=!WEB||has;if(!open)$('impmsg').textContent='';$('impbar').hidden=open||!has||!!cur;
   if(open){$('home').hidden=$('det').hidden=true}
 }
 function load(t){
@@ -212,7 +212,7 @@ if(WEB){
   $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(f)load(await f.text());e.target.value=''});
   const openImp=()=>{panel(true);$('imp').scrollIntoView()};
   $('impopen').addEventListener('click',openImp);
-  $('hbtn').hidden=false;$('hbtn').addEventListener('click',openImp);
+  $('hbtn').addEventListener('click',openImp);
   $('cancel').addEventListener('click',route);
   $('pick').addEventListener('click',()=>$('file').click());
   $('clip').addEventListener('click',async()=>{let t='';try{t=await navigator.clipboard.readText()}catch{}if(t)load(t);else $('impmsg').textContent='Zwischenablage nicht lesbar. Bitte den Text ins Feld einfügen oder die Datei auswählen.'});

@@ -21,8 +21,8 @@ App: https://avaratis88.github.io/nierendosis/
 ## txt einfügen
 1. `nierendosis-inhalte.txt` aufs Handy laden (iPhone: in „Dateien“ sichern).
 2. App **über das Symbol auf dem Home-Bildschirm** öffnen (Browser und Symbol haben auf dem iPhone getrennten Speicher).
-3. Oben **txt einfügen** antippen, dann **Datei auswählen**.
+3. Beim ersten Mal ist das Fenster schon offen: **Datei auswählen**.
 
 Alternativ den ganzen Text kopieren und **Aus Zwischenablage einfügen** antippen oder ins Textfeld einfügen und **Übernehmen**.
 
-Neue Inhalte genauso: **txt einfügen**, neue Datei auswählen. Die alte wird ersetzt.
+Neue Inhalte: in der Arzneistoffliste ganz nach unten scrollen, **txt einfügen** antippen, neue Datei auswählen. Die alte wird ersetzt.
