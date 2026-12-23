@@ -25,7 +25,7 @@ fieldset{border:0;margin:16px 0 0;padding:0}.seg{display:flex;flex-wrap:wrap;gap
 #out{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:18px;align-items:baseline}#out b{font-size:30px;line-height:1.1}#out div{font-size:14px}
 #msg{margin:10px 0 0;font-size:15px;max-width:80ch}#reset{height:44px;font:inherit;background:none;color:#fff;border:1px solid #ffffff88;border-radius:6px;cursor:pointer;align-self:end}
 h1 a{color:inherit;text-decoration:none}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;width:fit-content;padding:0 14px;border:1px solid #ffffff88;border-radius:6px}summary::before{content:"+";font-size:22px;margin-right:10px}details[open] summary{margin-bottom:16px}details[open] summary::before{content:"–"}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0 16px}#hbtn{height:44px;margin-bottom:16px;padding:0 16px;font:inherit;font-weight:700;background:#fff;color:#0b3f8a;border:0;border-radius:6px;cursor:pointer}#hbtn[hidden]{display:none}#file[hidden]{display:none}#imp .btn{margin:0 4px 8px 0}#out:empty,#msg:empty{display:none}main{padding-block:24px 48px;min-height:60vh}.lead{margin:0 0 20px;max-width:65ch}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0 16px}#hbtn{height:44px;margin-bottom:16px;padding:0 16px;font:inherit;font-weight:700;background:#fff;color:#0b3f8a;border:0;border-radius:6px;cursor:pointer}#hbtn[hidden]{display:none}#file[hidden]{display:none}#down{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;font-size:26px;line-height:1;background:var(--blue);color:#fff;border:1px solid #ffffff88;box-shadow:0 2px 8px #0006;cursor:pointer}#down[hidden]{display:none}#imp .btn{margin:0 4px 8px 0}#out:empty,#msg:empty{display:none}main{padding-block:24px 48px;min-height:60vh}.lead{margin:0 0 20px;max-width:65ch}
 #q{border-color:var(--mut);max-width:460px}
 #az{display:flex;flex-wrap:wrap;margin:14px 0 8px}#az button,#az span{font:inherit;font-weight:700;width:38px;height:44px;border:0;background:none;color:var(--link);display:grid;place-items:center;padding:0;border-radius:6px}#az button{cursor:pointer}#az button.all{width:auto;padding:0 12px}#az button[aria-pressed=true]{background:var(--blue);color:#fff}#az span{color:var(--line);font-weight:400}
 .let{display:grid;grid-template-columns:44px minmax(0,1fr);border-top:1px solid var(--line);padding:8px 0}.let>b{font-size:24px;line-height:44px;color:var(--link)}.let div{display:flex;flex-wrap:wrap;column-gap:22px}.let a{display:flex;align-items:center;min-height:44px;font-size:18px}
@@ -38,7 +38,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 tr.hit td{background:var(--hit)}.k{font-size:14px;color:var(--mut)}td div+div{margin-top:4px}ul{padding-left:20px;margin:6px 0}a{color:var(--link)}
 textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--mut);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink)}.btn{min-height:44px;padding:0 18px;font:inherit;background:var(--blue);color:#fff;border:0;border-radius:6px;cursor:pointer}#file{height:auto;padding:8px 0;border:0}.off{display:flex;align-items:center;min-height:44px;font-size:18px;color:var(--mut)}.off::after{content:'○';font-size:12px;margin-left:5px}#impbar{margin-top:32px}[hidden]{display:none!important}
 footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--mut)}footer p{max-width:85ch;margin:0 0 8px}
-@media(max-width:560px){dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:2px}}@media print{header,.back,footer{display:none}}
+@media(max-width:560px){dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:2px}}@media print{header,.back,footer,#down{display:none}}
 </style></head><body>
 <header><div class="in"><div class="top"><h1><a href="#liste">Nierendosis nach Fachinformation</a></h1><button type="button" id="hbtn" hidden>txt einfügen</button></div>
 <details id="calc"><summary>Nierenfunktion berechnen</summary>
@@ -71,6 +71,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 <footer><div class="in"><p>Nur für Fachpersonal und nur für Erwachsene. Kein Medizinprodukt, keine klinische Validierung. Die Angaben wurden maschinell aus den verlinkten Fachinformationen übernommen und nicht pharmazeutisch gegengeprüft. Vor der Verordnung bitte die Quelle öffnen.</p>
 <p>„Keine Angabe“ bedeutet, dass die gelesene Fachinformation dazu nichts nennt. Fachinformationen anderer Hersteller können abweichen.</p>
 <p>Formeln: Kreatinin-Clearance nach Cockcroft-Gault, eGFR nach CKD-EPI 2021, Idealgewicht nach Devine, Körperoberfläche nach Mosteller. Eingaben werden nicht gespeichert.</p></div></footer>
+<button type="button" id="down" aria-label="Ganz nach unten" hidden>↓</button>
 <script>
 let DRUGS=[],PK={},OFFEN=[];
 const num=s=>{const v=parseFloat(String(s).trim().replace(',','.'));return Number.isFinite(v)&&v>0?v:null};
@@ -175,6 +176,9 @@ function route(){const x=location.hash.slice(1);cur=DRUGS.some(d=>d.id===x)?x:''
 $('q').addEventListener('input',()=>{letter='';list()});
 $('az').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;letter=b.dataset.l;$('q').value='';list();$('az').querySelector(`[data-l="${letter}"]`).focus()});
 addEventListener('hashchange',route);
+function jump(){const e=document.documentElement;$('down').hidden=$('home').hidden||scrollY+innerHeight>=e.scrollHeight-80}
+$('down').addEventListener('click',()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'}));
+addEventListener('scroll',jump,{passive:true});addEventListener('resize',jump);new ResizeObserver(jump).observe(document.body);
 for(const e of document.querySelectorAll('input,select')){e.addEventListener('input',draw);e.addEventListener('change',draw)}
 $('reset').addEventListener('click',()=>{for(const i of['sex','age','kg','cm','cr','man'])$(i).value='';$('wt').value='ist';$('r0').checked=true;draw()});
 // Web-Fassung: Inhalte kommen aus einer eingefügten Textdatei und bleiben im Gerät gespeichert.
