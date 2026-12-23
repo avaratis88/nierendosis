@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nierendosis Nachschlagewerk</title>
+<meta name="claude:search" content="Nachschlagewerk für Dosisanpassungen bei Niereninsuffizienz und Nierenersatzverfahren nach Fachinformation. Man gibt Kreatinin, Alter und Gewicht ein, wählt einen Wirkstoff und sieht die passende Stufe mit Link zur Quelle. Arzneistoffliste von A bis Z, je Wirkstoff eine Seite mit Kinetik, Nebenwirkungen, klinischem Management und Referenzen. Auch: Nierendosierung, GFR-Rechner, Dosing bei Dialyse.">
+<meta name="theme-color" content="#0b3f8a">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nierendosis">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1420);--ink:light-dark(#10151f,#eef2f8);--mut:light-dark(#4d5767,#a9b4c6);--line:light-dark(#d5dae3,#2b3547);--blue:light-dark(#0b3f8a,#12305f);--sel:light-dark(#dfeaff,#1b335c);--hit:light-dark(#ffe680,#5b4a00);--red:light-dark(#b3142a,#ff8b98);--link:light-dark(#0b4fb3,#8ebcff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Atkinson Hyperlegible',Verdana,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--blue);color:#fff;padding-block:22px}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0 0 16px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+label,legend{font-size:14px;display:block;margin-bottom:4px;padding:0}
+input,select{width:100%;height:44px;font:inherit;border:1px solid transparent;border-radius:6px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.u{display:flex;gap:4px}.u select{width:96px;flex:none;padding:0 4px}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+fieldset{border:0;margin:16px 0 0;padding:0}.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{margin:0;font-size:16px;position:relative}.seg input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #ffffff88;border-radius:6px}
+.seg input:checked+span{background:#fff;color:#0b3f8a;font-weight:700}.seg input:focus-visible+span{outline:3px solid #ffd23f}
+#out{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:18px;align-items:baseline}#out b{font-size:30px;line-height:1.1}#out div{font-size:14px}
+#msg{margin:10px 0 0;font-size:15px;max-width:80ch}#reset{height:44px;font:inherit;background:none;color:#fff;border:1px solid #ffffff88;border-radius:6px;cursor:pointer;align-self:end}
+h1 a{color:inherit;text-decoration:none}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;width:fit-content;padding:0 14px;border:1px solid #ffffff88;border-radius:6px}summary::before{content:"+";font-size:22px;margin-right:10px}details[open] summary{margin-bottom:16px}details[open] summary::before{content:"–"}
+#out:empty,#msg:empty{display:none}main{padding-block:24px 48px;min-height:60vh}.lead{margin:0 0 20px;max-width:65ch}
+#q{border-color:var(--mut);max-width:460px}
+#az{display:flex;flex-wrap:wrap;margin:14px 0 8px}#az button,#az span{font:inherit;font-weight:700;width:38px;height:44px;border:0;background:none;color:var(--link);display:grid;place-items:center;padding:0;border-radius:6px}#az button{cursor:pointer}#az button.all{width:auto;padding:0 12px}#az button[aria-pressed=true]{background:var(--blue);color:#fff}#az span{color:var(--line);font-weight:400}
+.let{display:grid;grid-template-columns:44px minmax(0,1fr);border-top:1px solid var(--line);padding:8px 0}.let>b{font-size:24px;line-height:44px;color:var(--link)}.let div{display:flex;flex-wrap:wrap;column-gap:22px}.let a{display:flex;align-items:center;min-height:44px;font-size:18px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--blue);color:#fff;text-decoration:none;border-radius:6px}
+.sec{border-top:4px solid var(--blue);margin-top:28px;padding-top:14px}.sec h3{margin:0 0 8px;font-size:22px}h4{margin:20px 0 4px;font-size:16px}
+dl{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);margin:0;border-top:4px solid var(--blue)}dt,dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}dt{font-weight:700;padding-right:14px}.nil{color:var(--mut)}
+h2{font-size:32px;line-height:1.05;margin:0 0 12px;overflow-wrap:anywhere}dd,td,li,.let a,.off{overflow-wrap:anywhere}h3{font-size:18px;margin:26px 0 6px}
+#ans{background:var(--sel);border-radius:8px;padding:16px;margin:16px 0}#ans p{margin:0;font-size:20px;line-height:1.35;font-weight:700}#ans small{display:block;font-size:14px;margin-bottom:6px}#ans.no p{color:var(--red)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut)}td:first-child{width:32%;font-weight:700}
+tr.hit td{background:var(--hit)}.k{font-size:14px;color:var(--mut)}td div+div{margin-top:4px}ul{padding-left:20px;margin:6px 0}a{color:var(--link)}
+textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--mut);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink)}.btn{min-height:44px;padding:0 18px;font:inherit;background:var(--blue);color:#fff;border:0;border-radius:6px;cursor:pointer}#file{height:auto;padding:8px 0;border:0}.off{display:flex;align-items:center;min-height:44px;font-size:18px;color:var(--mut)}.off::after{content:'○';font-size:12px;margin-left:5px}#impbar{margin-top:32px}[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--mut)}footer p{max-width:85ch;margin:0 0 8px}
+@media(max-width:560px){dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:2px}}@media print{header,.back,footer{display:none}}
+</style></head><body>
+<header><div class="in"><h1><a href="#liste">Nierendosis nach Fachinformation</a></h1>
+<details id="calc"><summary>Nierenfunktion berechnen</summary>
+<div class="f">
+<div><label for="sex">Geschlecht (Formel)</label><select id="sex"><option value="">Wählen</option><option value="m">männlich</option><option value="w">weiblich</option></select></div>
+<div><label for="age">Alter (Jahre)</label><input id="age" inputmode="numeric" autocomplete="off"></div>
+<div><label for="kg">Gewicht (kg)</label><input id="kg" inputmode="decimal" autocomplete="off"></div>
+<div><label for="cm">Größe (cm)</label><input id="cm" inputmode="numeric" autocomplete="off"></div>
+<div style="grid-column:span 2"><label for="cr">Kreatinin</label><div class="u"><input id="cr" inputmode="decimal" autocomplete="off"><select id="cu" aria-label="Einheit Kreatinin"><option value="mg">mg/dl</option><option value="um">µmol/l</option></select></div></div>
+<div><label for="wt">Gewicht für CrCl</label><select id="wt"><option value="ist">Istgewicht</option><option value="ideal">Idealgewicht</option><option value="adj">Angepasst (40 %)</option></select></div>
+<div><label for="man">CrCl direkt</label><input id="man" placeholder="ml/min" inputmode="decimal" autocomplete="off"></div>
+<button id="reset" type="button">Neue Person</button>
+</div>
+<fieldset><legend>Nierenersatzverfahren</legend><div class="seg">
+<label><input type="radio" name="rrt" id="r0" value="" checked><span>Keines</span></label>
+<label><input type="radio" name="rrt" id="r1" value="hd"><span>Hämodialyse</span></label>
+<label><input type="radio" name="rrt" id="r2" value="pd"><span>Peritonealdialyse</span></label>
+<label><input type="radio" name="rrt" id="r3" value="crrt"><span>CVVH / CVVHDF</span></label></div></fieldset></details>
+<div id="out" aria-live="polite"></div><p id="msg"></p></div></header>
+<main class="in" id="top"><section id="home"><p class="lead">Dosisangaben für Erwachsene mit eingeschränkter Nierenfunktion, je Wirkstoff aus der Fachinformation.</p>
+<h2>Arzneistoffliste</h2><p id="count" class="k"></p><input id="q" type="search" placeholder="Wirkstoff oder Handelsname" aria-label="Suche"><nav id="az" aria-label="Buchstaben"></nav><div id="list"></div></section>
+<article id="det"></article>
+<section id="imp" hidden><h2>Inhalte laden</h2><p>Den kompletten Text aus der Datei <b>nierendosis-inhalte.txt</b> kopieren, hier einfügen und auf „Übernehmen“ tippen. Er bleibt nur auf diesem Gerät gespeichert.</p>
+<textarea id="txt" rows="6" aria-label="Inhalte als Text" autocomplete="off" spellcheck="false"></textarea>
+<p><button type="button" id="apply" class="btn">Übernehmen</button></p>
+<p><label for="file">oder die Datei auswählen</label><input type="file" id="file" accept=".txt,.json,text/plain,application/json"></p>
+<p id="impmsg" role="status"></p></section>
+<p id="impbar" hidden><button type="button" id="impopen" class="btn">Inhalte aktualisieren</button> <span id="stand" class="k"></span></p></main>
+<footer><div class="in"><p>Nur für Fachpersonal und nur für Erwachsene. Kein Medizinprodukt, keine klinische Validierung. Die Angaben wurden maschinell aus den verlinkten Fachinformationen übernommen und nicht pharmazeutisch gegengeprüft. Vor der Verordnung bitte die Quelle öffnen.</p>
+<p>„Keine Angabe“ bedeutet, dass die gelesene Fachinformation dazu nichts nennt. Fachinformationen anderer Hersteller können abweichen.</p>
+<p>Formeln: Kreatinin-Clearance nach Cockcroft-Gault, eGFR nach CKD-EPI 2021, Idealgewicht nach Devine, Körperoberfläche nach Mosteller. Eingaben werden nicht gespeichert.</p></div></footer>
+<script>
+let DRUGS=[],PK={},OFFEN=[];
+const num=s=>{const v=parseFloat(String(s).trim().replace(',','.'));return Number.isFinite(v)&&v>0?v:null};
+function kidney(p){ // p: sex,age,kg,cm,cr (mg/dl),wt; Formeln: Cockcroft-Gault 1976, CKD-EPI 2021, Devine, Mosteller
+  const o={},f=p.sex==='w';
+  o.scr=p.cr?p.cr*88.4:null;
+  if(p.cm&&p.kg){o.bsa=Math.sqrt(p.cm*p.kg/3600);o.bmi=p.kg/(p.cm/100)**2}
+  if(p.cm&&p.cm>=152)o.ibw=(f?45.5:50)+2.3*(p.cm/2.54-60);
+  if(o.ibw&&p.kg)o.abw=p.kg>o.ibw?o.ibw+.4*(p.kg-o.ibw):p.kg;
+  const w=p.wt==='ideal'?(o.ibw&&p.kg?Math.min(o.ibw,p.kg):null):p.wt==='adj'?o.abw:p.kg;
+  if(p.sex&&p.age&&p.cr){
+    if(w)o.crcl=(140-p.age)*w/(72*p.cr)*(f?.85:1);
+    const k=f?.7:.9,a=f?-.241:-.302,r=p.cr/k;
+    o.gfr=142*Math.min(r,1)**a*Math.max(r,1)**-1.2*.9938**p.age*(f?1.012:1);
+  }
+  if(o.crcl&&o.bsa)o.crcl173=o.crcl*1.73/o.bsa;
+  return o;
+}
+const lim=(x,v,s)=>{if(x===null)return true;const st=typeof x==='string',n=st?+x.slice(1):x;return s>0?(st?v>n:v>=n):(st?v<n:v<=n)};
+// Trifft kein Bereich (z. B. 25,6 zwischen "10–25" und "26–50"), wird abgerundet: zur stärkeren Einschränkung hin.
+function hits(d,v){
+  if(v==null||!d.rows)return[];
+  if(d.pts){const n=d.rows.map(r=>r[0]);if(v>n[0]||v<n[n.length-1])return[];
+    const up=Math.min(...n.filter(x=>x>=v)),dn=Math.max(...n.filter(x=>x<=v));return n.map((x,i)=>x===up||x===dn?i:-1).filter(i=>i>=0)}
+  const m=u=>d.rows.map((r,i)=>lim(r[0],u,1)&&lim(r[1],u,-1)?i:-1).filter(i=>i>=0);
+  const a=m(v);return a.length?a:m(d.b==='scr'?Math.round(v):Math.floor(v));
+}
+if(typeof module!=='undefined')module.exports={num,kidney,hits,lim};
+
+{
+const WEB=typeof INHALT==='undefined';
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),de=(v,n=0)=>v.toFixed(n).replace('.',',');
+const UN={crcl:'CrCl, ml/min',crcl173:'CrCl, ml/min/1,73 m²',gfr:'GFR, ml/min',scr:'Serumkreatinin, µmol/l'},ST={ok:'unverändert',red:'angepasst',no:'nicht empfohlen',gap:'keine Angabe'},RN={hd:'Hämodialyse',pd:'Peritonealdialyse',crrt:'CVVH / CVVHDF'};
+const lines=s=>s.split('|').map(x=>`<div>${esc(x)}</div>`).join('');
+function patient(){
+  const raw=num($('cr').value),p={sex:$('sex').value,age:num($('age').value),kg:num($('kg').value),cm:num($('cm').value),cr:raw?($('cu').value==='um'?raw/88.4:raw):null,wt:$('wt').value};
+  const m=[],bad=(c,t)=>{if(c)m.push(t);return c};
+  let err=bad(p.age&&p.age<18,'Die Daten gelten nur für Erwachsene.');
+  err=bad(p.age>120,'Bitte das Alter prüfen.')||err;
+  err=bad(p.cr&&(p.cr<.2||p.cr>25),'Bitte Kreatinin und Einheit prüfen.')||err;
+  err=bad(p.kg&&(p.kg<30||p.kg>350),'Bitte das Gewicht prüfen.')||err;
+  err=bad(p.cm&&(p.cm<120||p.cm>230),'Bitte die Größe in cm prüfen.')||err;
+  const k=err?{}:kidney(p),man=num($('man').value);
+  if(man&&man>250){m.push('Bitte die direkt eingegebene CrCl prüfen.');err=true}
+  if(man&&!err){k.crcl=man;k.crcl173=k.bsa?man*1.73/k.bsa:null;k.man=true;k.gfr=null}
+  const r=document.querySelector('[name=rrt]:checked').value;
+  if(!err&&p.wt!=='ist'&&!man&&p.cr&&!k.crcl)m.push('Für Ideal- und angepasstes Gewicht fehlt die Größe (ab 152 cm).');
+  if(k.bmi>=30&&p.wt==='ist'&&!man)m.push(`BMI ${de(k.bmi)}: Cockcroft-Gault überschätzt mit Istgewicht oft die Clearance.`);
+  if(r)m.push('Unter Nierenersatzverfahren zählt die Angabe zum Verfahren, nicht die errechnete Clearance.');
+  else if(k.crcl||k.gfr)m.push('Bei instabilem Kreatinin (akutes Nierenversagen) sind die Schätzformeln nicht verlässlich.');
+  return{p,k,r,m,err};
+}
+// Ergebnis eines Wirkstoffs für die aktuelle Eingabe
+function result(d,s){
+  if(s.err)return{t:'Eingabe prüfen',st:''};
+  if(s.r){const x=d[s.r];return x?{t:x[1],st:x[0],w:RN[s.r]}:{t:'Keine Angabe in der Fachinformation',st:'gap',w:RN[s.r]}}
+  if(d.b==='gen')return{t:d.gen[1],st:d.gen[0],w:'Bei Nierenfunktionsstörung, ohne GFR-Stufen'};
+  let v=s.k[d.b],w='';
+  if(d.b==='crcl173'&&v==null&&s.k.crcl!=null){return{t:'Größe und Gewicht ergänzen (Stufen gelten pro 1,73 m²)',st:'',need:1}}
+  if(d.b==='gfr'&&v==null&&s.k.man)return{t:'Kreatinin, Alter und Geschlecht statt CrCl eingeben (Stufen gelten für die GFR)',st:'',need:1};
+  if(d.b==='scr'&&v==null&&s.k.man)return{t:'Kreatinin eingeben (Stufen gelten für das Serumkreatinin)',st:'',need:1};
+  if(v==null)return null;
+  const h=hits(d,v);w=`${UN[d.b].replace(/, .*/,'')} ${de(v,1)} ${UN[d.b].replace(/.*?, /,'')}`;
+  if(!h.length)return{t:d.pts&&v>d.rows[0][0]?'Oberhalb der Stützpunkte, siehe Standarddosis':'Wert liegt in keiner Stufe der Fachinformation',st:'gap',w,h};
+  if(d.pts)return{t:h.map(i=>`bei ${d.rows[i][2]}: ${d.rows[i][4]}`).join('|'),st:'red',w,h};
+  if(h.length>1)return{t:h.map(i=>`${d.rows[i][2]}: ${d.rows[i][4]}`).join('|'),st:'red',w:w+', Grenzwert zweier Stufen',h};
+  return{t:d.rows[h[0]][4],st:d.rows[h[0]][3],w,h};
+}
+let cur='',letter='';
+let S=[],L1=new Set();
+function refresh(){
+  S=[...DRUGS.map(d=>({n:d.n,a:d.a||'',id:d.id})),...OFFEN.map(n=>({n,a:''}))].sort((a,b)=>a.n.localeCompare(b.n,'de'));
+  L1=new Set(S.map(d=>d.n[0].toUpperCase()));
+}
+function list(){
+  const q=$('q').value.toLowerCase().trim(),first=d=>d.n[0].toUpperCase();
+  $('az').innerHTML=`<button type="button" class="all" data-l="" aria-pressed="${!letter}">Liste A–Z</button>`+[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(c=>L1.has(c)?`<button type="button" data-l="${c}" aria-pressed="${c===letter}">${c}</button>`:`<span>${c}</span>`).join('');
+  const m=S.filter(d=>q?(d.n+' '+d.a).toLowerCase().includes(q):!letter||first(d)===letter);
+  $('count').textContent=`${DRUGS.length} Wirkstoffe erfasst. ${OFFEN.length} grau mit ○: noch nicht erfasst, also keine Aussage, ob angepasst werden muss.`;
+  $('list').innerHTML=[...new Set(m.map(first))].map(c=>`<div class="let"><b>${c}</b><div>${m.filter(d=>first(d)===c).map(d=>d.id?`<a href="#${d.id}">${esc(d.n)}</a>`:`<span class="off" title="noch nicht erfasst">${esc(d.n)}</span>`).join('')}</div></div>`).join('')||'<p>Kein Wirkstoff gefunden. Er ist noch nicht in der Sammlung.</p>';
+}
+function detail(s){
+  const d=DRUGS.find(x=>x.id===cur);if(!d)return;
+  const r=(s.k.crcl||s.k.gfr||s.k.scr||s.r||s.err)?result(d,s):null,hit=r&&r.h||[],p=PK[d.id]||{},f=(t,v,no='Nicht angegeben')=>`<dt>${t}</dt><dd${v?'':' class="nil"'}>${esc(v||no)}${v&&/\[\d\]/.test(v)?'':' [1]'}</dd>`;
+  $('det').innerHTML=`<a class="back" href="#liste">Zurück zur Liste</a><h2 style="margin-top:20px">${esc(d.n)}</h2>`+
+  (r?`<div id="ans" class="${r.st}"><small>${esc([r.w,ST[r.st]].filter(Boolean).join(' · '))}</small><p>${r.t.split('|').map(esc).join('<br>')}</p></div>`:'')+
+  `<dl>${f('Halbwertszeit',p.h)}${f('Unverändert im Urin*',p.u)}${f('Aktive Metaboliten',p.m)}${f('UAW an Niere und Harnwegen',p.w)}${f('UAW und Warnungen bei Niereninsuffizienz',p.n)}${f('Kinetik bei Niereninsuffizienz und Dialyse',p.s)}${f('Renale Kontraindikation',p.k,'Keine genannt')}</dl><p class="k">* Ein Q0-Wert steht nicht in den Fachinformationen und ist deshalb nicht angegeben.</p>`+
+  `<section class="sec"><h3>Klinisches Management</h3><p><b>Standard:</b> ${esc(d.norm)}</p>`+
+  (d.rows?`<table><thead><tr><th>${UN[d.b]}</th><th>Dosis</th></tr></thead><tbody>${d.rows.map((x,i)=>`<tr class="${x[3]}${hit.includes(i)?' hit':''}"><td>${esc(x[2])}</td><td>${lines(x[4])}</td></tr>`).join('')}</tbody></table>`:`<p><b>Bei Nierenfunktionsstörung:</b> ${d.gen[1].split('|').map(esc).join('; ')}</p><p class="k">Die Fachinformation nennt keine GFR-Stufen.</p>`)+
+  `<h4>Nierenersatzverfahren</h4><table><tbody>${Object.keys(RN).map(k=>{const x=d[k]||['gap','Keine Angabe in der Fachinformation'];return`<tr class="${x[0]}${s.r===k?' hit':''}"><td>${RN[k]}</td><td>${esc(x[1])}</td></tr>`}).join('')}</tbody></table>`+
+  (d.notes?`<h4>Hinweise</h4><ul>${d.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:'')+
+  `</section><section class="sec"><h3>Referenzen</h3><ol>${d.src.map(x=>`<li><a href="${esc(x[2])}" target="_blank" rel="noopener">${/^EMA/.test(x[0])?'':'Fachinformation '}${esc(x[0])}</a>${x[1]?', '+esc(/Kopie/.test(x[1])?x[1]:'Stand '+x[1]):''}</li>`).join('')}</ol></section>`;
+}
+function draw(){
+  const s=patient(),k=s.k,o=[];
+  if(k.crcl)o.push(`<div><b>${de(k.crcl)}</b> ml/min CrCl${k.man?' (direkt)':''}</div>`);
+  if(k.crcl173)o.push(`<div><b>${de(k.crcl173)}</b> CrCl pro 1,73 m²</div>`);
+  if(k.gfr)o.push(`<div><b>${de(k.gfr)}</b> eGFR CKD-EPI</div>`);
+  $('out').innerHTML=o.join('');$('msg').textContent=s.m.join(' ');detail(s);
+}
+function route(){const x=location.hash.slice(1);cur=DRUGS.some(d=>d.id===x)?x:'';$('home').hidden=!!cur;$('det').hidden=!cur;list();draw();if(WEB)panel(!DRUGS.length);if(cur)$('det').scrollIntoView();else scrollTo(0,0)}
+$('q').addEventListener('input',()=>{letter='';list()});
+$('az').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;letter=b.dataset.l;$('q').value='';list();$('az').querySelector(`[data-l="${letter}"]`).focus()});
+addEventListener('hashchange',route);
+for(const e of document.querySelectorAll('input,select')){e.addEventListener('input',draw);e.addEventListener('change',draw)}
+$('reset').addEventListener('click',()=>{for(const i of['sex','age','kg','cm','cr','man'])$(i).value='';$('wt').value='ist';$('r0').checked=true;draw()});
+// Web-Fassung: Inhalte kommen aus einer eingefügten Textdatei und bleiben im Gerät gespeichert.
+const KEY='nierendosis-inhalte';
+function parse(t){
+  t=t.replace(/^\uFEFF/,'').trim();
+  const o=JSON.parse(t),ok=x=>Array.isArray(x)&&['ok','red','no','gap'].includes(x[0])&&typeof x[1]==='string';
+  if(!o||!Array.isArray(o.drugs)||!o.drugs.length||!o.pk)throw 0;
+  for(const d of o.drugs){
+    if(!/^[a-z0-9-]+$/.test(d.id)||d.id==='liste'||typeof d.n!=='string'||!d.n||typeof d.norm!=='string'||!Array.isArray(d.src))throw 0;
+    if(!(d.b==='gen'?ok(d.gen):d.b in UN&&Array.isArray(d.rows)&&d.rows.every(r=>['ok','red','no','gap'].includes(r[3])&&typeof r[4]==='string')))throw 0;
+    if(['hd','pd','crrt'].some(k=>d[k]&&!ok(d[k]))||d.src.some(x=>!/^https:\/\//.test(x[2])))throw 0;
+  }
+  return o;
+}
+function use(o){
+  DRUGS=o.drugs;PK=o.pk;OFFEN=(o.offen||[]).filter(n=>typeof n==='string'&&n);refresh();
+  $('stand').textContent=o.stand?'Stand der Inhalte: '+o.stand:'';
+}
+function panel(open){
+  const has=DRUGS.length>0;
+  $('imp').hidden=!open;$('impbar').hidden=open||!has||!!cur;
+  if(open){$('home').hidden=$('det').hidden=true}
+}
+function load(t){
+  let o;try{o=parse(t)}catch{$('impmsg').textContent='Das ist kein vollständiger Inhaltstext. Bitte die ganze Datei kopieren, vom ersten { bis zum letzten }.';return}
+  use(o);
+  try{localStorage.setItem(KEY,JSON.stringify(o));$('impmsg').textContent=''}
+  catch{$('msg').textContent='Speichern nicht möglich. Die Inhalte gelten nur, bis die Seite geschlossen wird.'}
+  $('txt').value='';location.hash='liste';route();
+}
+if(WEB){
+  try{const t=localStorage.getItem(KEY);if(t)use(parse(t))}catch{}
+  $('apply').addEventListener('click',()=>load($('txt').value));
+  $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(f)load(await f.text());e.target.value=''});
+  $('impopen').addEventListener('click',()=>{panel(true);scrollTo(0,0)});
+  navigator.storage?.persist?.();
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+}else refresh();
+route();
+}
+</script>
+
+</body></html>
