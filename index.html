@@ -25,7 +25,7 @@ fieldset{border:0;margin:16px 0 0;padding:0}.seg{display:flex;flex-wrap:wrap;gap
 #out{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:18px;align-items:baseline}#out b{font-size:30px;line-height:1.1}#out div{font-size:14px}
 #msg{margin:10px 0 0;font-size:15px;max-width:80ch}#reset{height:44px;font:inherit;background:none;color:#fff;border:1px solid #ffffff88;border-radius:6px;cursor:pointer;align-self:end}
 h1 a{color:inherit;text-decoration:none}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;width:fit-content;padding:0 14px;border:1px solid #ffffff88;border-radius:6px}summary::before{content:"+";font-size:22px;margin-right:10px}details[open] summary{margin-bottom:16px}details[open] summary::before{content:"–"}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0 16px}#hbtn{height:44px;margin-bottom:16px;padding:0 16px;font:inherit;font-weight:700;background:#fff;color:#0b3f8a;border:0;border-radius:6px;cursor:pointer}#hbtn[hidden]{display:none}#file[hidden]{display:none}#down{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;font-size:26px;line-height:1;background:var(--blue);color:#fff;border:1px solid #ffffff88;box-shadow:0 2px 8px #0006;cursor:pointer}#down[hidden]{display:none}#imp .btn{margin:0 4px 8px 0}#out:empty,#msg:empty{display:none}main{padding-block:24px 48px;min-height:60vh}.lead{margin:0 0 20px;max-width:65ch}
+footer summary{border-color:var(--line)}#hist ul{max-width:85ch}#file[hidden]{display:none}#down{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;font-size:26px;line-height:1;background:var(--blue);color:#fff;border:1px solid #ffffff88;box-shadow:0 2px 8px #0006;cursor:pointer}#down[hidden]{display:none}#imp .btn{margin:0 4px 8px 0}#out:empty,#msg:empty{display:none}main{padding-block:24px 48px;min-height:60vh}.lead{margin:0 0 20px;max-width:65ch}
 #q{border-color:var(--mut);max-width:460px}
 #az{display:flex;flex-wrap:wrap;margin:14px 0 8px}#az button,#az span{font:inherit;font-weight:700;width:38px;height:44px;border:0;background:none;color:var(--link);display:grid;place-items:center;padding:0;border-radius:6px}#az button{cursor:pointer}#az button.all{width:auto;padding:0 12px}#az button[aria-pressed=true]{background:var(--blue);color:#fff}#az span{color:var(--line);font-weight:400}
 .let{display:grid;grid-template-columns:44px minmax(0,1fr);border-top:1px solid var(--line);padding:8px 0}.let>b{font-size:24px;line-height:44px;color:var(--link)}.let div{display:flex;flex-wrap:wrap;column-gap:22px}.let a{display:flex;align-items:center;min-height:44px;font-size:18px}
@@ -40,7 +40,7 @@ textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--mut);bord
 footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--mut)}footer p{max-width:85ch;margin:0 0 8px}
 @media(max-width:560px){dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:2px}}@media print{header,.back,footer,#down{display:none}}
 </style></head><body>
-<header><div class="in"><div class="top"><h1><a href="#liste">Nierendosis nach Fachinformation</a></h1><button type="button" id="hbtn" hidden>txt einfügen</button></div>
+<header><div class="in"><h1><a href="#liste">Nierendosis nach Fachinformation</a></h1>
 <details id="calc"><summary>Nierenfunktion berechnen</summary>
 <div class="f">
 <div><label for="sex">Geschlecht (Formel)</label><select id="sex"><option value="">Wählen</option><option value="m">männlich</option><option value="w">weiblich</option></select></div>
@@ -70,10 +70,11 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 <p id="impbar" hidden><button type="button" id="impopen" class="btn">txt einfügen</button> <span id="stand" class="k"></span></p></main>
 <footer><div class="in"><p>Nur für Fachpersonal und nur für Erwachsene. Kein Medizinprodukt, keine klinische Validierung. Die Angaben wurden maschinell aus den verlinkten Fachinformationen übernommen und nicht pharmazeutisch gegengeprüft. Vor der Verordnung bitte die Quelle öffnen.</p>
 <p>„Keine Angabe“ bedeutet, dass die gelesene Fachinformation dazu nichts nennt. Fachinformationen anderer Hersteller können abweichen.</p>
-<p>Formeln: Kreatinin-Clearance nach Cockcroft-Gault, eGFR nach CKD-EPI 2021, Idealgewicht nach Devine, Körperoberfläche nach Mosteller. Eingaben werden nicht gespeichert.</p></div></footer>
+<p>Formeln: Kreatinin-Clearance nach Cockcroft-Gault, eGFR nach CKD-EPI 2021, Idealgewicht nach Devine, Körperoberfläche nach Mosteller. Eingaben werden nicht gespeichert.</p>
+<details id="hist"><summary>Update-Historie</summary><ul id="histl"></ul></details></div></footer>
 <button type="button" id="down" aria-label="Ganz nach unten" hidden>↓</button>
 <script>
-let DRUGS=[],PK={},OFFEN=[];
+let DRUGS=[],PK={},OFFEN=[],VERLAUF=[];
 const num=s=>{const v=parseFloat(String(s).trim().replace(',','.'));return Number.isFinite(v)&&v>0?v:null};
 function kidney(p){ // p: sex,age,kg,cm,cr (mg/dl),wt; Formeln: Cockcroft-Gault 1976, CKD-EPI 2021, Devine, Mosteller
   const o={},f=p.sex==='w';
@@ -141,8 +142,14 @@ function result(d,s){
   return{t:d.rows[h[0]][4],st:d.rows[h[0]][3],w,h};
 }
 let cur='',letter='';
+// Änderungen an der App selbst (Uhrzeit Europe/Berlin); Inhaltsstände kommen aus VERLAUF
+const APP=[['2026-12-23 14:26','Erste Version der App'],['2026-12-23 15:18','Button „txt einfügen“, Datei oder Zwischenablage'],['2026-12-23 15:28','Neues App-Symbol (Niere)'],['2026-12-23 16:00','„txt einfügen“ nach dem Laden unter der Liste'],['2026-12-23 16:03','Button zum Springen ans Seitenende'],['2026-12-23 19:48','Weißer Button im Kopf entfernt, Update-Historie ergänzt']];
+function history_(){
+  $('histl').innerHTML=[...APP,...VERLAUF].sort((a,b)=>b[0].localeCompare(a[0])).map(([t,x])=>`<li>${esc(t.replace(/(\d+)-(\d+)-(\d+) /,'$3.$2.$1, '))} Uhr: ${esc(x)}</li>`).join('');
+}
 let S=[],L1=new Set();
 function refresh(){
+  history_();
   S=[...DRUGS.map(d=>({n:d.n,a:d.a||'',id:d.id})),...OFFEN.map(n=>({n,a:''}))].sort((a,b)=>a.n.localeCompare(b.n,'de'));
   L1=new Set(S.map(d=>d.n[0].toUpperCase()));
 }
@@ -195,12 +202,12 @@ function parse(t){
   return o;
 }
 function use(o){
-  DRUGS=o.drugs;PK=o.pk;OFFEN=(o.offen||[]).filter(n=>typeof n==='string'&&n);refresh();
+  DRUGS=o.drugs;PK=o.pk;VERLAUF=(Array.isArray(o.verlauf)?o.verlauf:[]).filter(e=>Array.isArray(e)&&typeof e[0]==='string'&&typeof e[1]==='string');OFFEN=(o.offen||[]).filter(n=>typeof n==='string'&&n);refresh();
   $('stand').textContent=o.stand?'Stand der Inhalte: '+o.stand:'';
 }
 function panel(open){
   const has=DRUGS.length>0;
-  $('imp').hidden=!open;$('cancel').hidden=!has;$('hbtn').hidden=!WEB||has;if(!open)$('impmsg').textContent='';$('impbar').hidden=open||!has||!!cur;
+  $('imp').hidden=!open;$('cancel').hidden=!has;if(!open)$('impmsg').textContent='';$('impbar').hidden=open||!has||!!cur;
   if(open){$('home').hidden=$('det').hidden=true}
 }
 function load(t){
@@ -216,13 +223,13 @@ if(WEB){
   $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(f)load(await f.text());e.target.value=''});
   const openImp=()=>{panel(true);$('imp').scrollIntoView()};
   $('impopen').addEventListener('click',openImp);
-  $('hbtn').addEventListener('click',openImp);
   $('cancel').addEventListener('click',route);
   $('pick').addEventListener('click',()=>$('file').click());
   $('clip').addEventListener('click',async()=>{let t='';try{t=await navigator.clipboard.readText()}catch{}if(t)load(t);else $('impmsg').textContent='Zwischenablage nicht lesbar. Bitte den Text ins Feld einfügen oder die Datei auswählen.'});
   navigator.storage?.persist?.();
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 }else refresh();
+history_();
 route();
 }
 </script>
