@@ -147,7 +147,7 @@ function result(d,s){
 }
 let cur='',letter='';
 // Änderungen an der App selbst (Uhrzeit Europe/Berlin); Wirkstoffstände gehören nicht hinein
-const APP=[['2026-12-23 14:26','Erste Version der App'],['2026-12-23 15:18','Button „txt einfügen“, Datei oder Zwischenablage'],['2026-12-23 15:28','Neues App-Symbol (Niere)'],['2026-12-23 16:00','„txt einfügen“ nach dem Laden unter der Liste'],['2026-12-23 16:03','Button zum Springen ans Seitenende'],['2026-12-23 19:48','Weißer Button im Kopf entfernt, Update-Historie ergänzt'],['2026-12-23 20:44','Installationsanleitung für iPhone und Android ergänzt'],['2026-12-23 20:46','Anleitung steht ganz oben, solange keine txt geladen ist']];
+const APP=[['2026-12-24 22:28','Neuer Abschnitt „Weitere Quellen“ auf der Wirkstoffseite (Antiinfektiva)'],['2026-12-23 14:26','Erste Version der App'],['2026-12-23 15:18','Button „txt einfügen“, Datei oder Zwischenablage'],['2026-12-23 15:28','Neues App-Symbol (Niere)'],['2026-12-23 16:00','„txt einfügen“ nach dem Laden unter der Liste'],['2026-12-23 16:03','Button zum Springen ans Seitenende'],['2026-12-23 19:48','Weißer Button im Kopf entfernt, Update-Historie ergänzt'],['2026-12-23 20:44','Installationsanleitung für iPhone und Android ergänzt'],['2026-12-23 20:46','Anleitung steht ganz oben, solange keine txt geladen ist']];
 // Ohne geladene Inhalte steht die Anleitung offen ganz oben, sonst unten im Fuß
 function placeHelp(){
   const h=$('help'),has=DRUGS.length>0;
@@ -180,6 +180,7 @@ function detail(s){
   (d.rows?`<table><thead><tr><th>${UN[d.b]}</th><th>Dosis</th></tr></thead><tbody>${d.rows.map((x,i)=>`<tr class="${x[3]}${hit.includes(i)?' hit':''}"><td>${esc(x[2])}</td><td>${lines(x[4])}</td></tr>`).join('')}</tbody></table>`:`<p><b>Bei Nierenfunktionsstörung:</b> ${d.gen[1].split('|').map(esc).join('; ')}</p><p class="k">Die Fachinformation nennt keine GFR-Stufen.</p>`)+
   `<h4>Nierenersatzverfahren</h4><table><tbody>${Object.keys(RN).map(k=>{const x=d[k]||['gap','Keine Angabe in der Fachinformation'];return`<tr class="${x[0]}${s.r===k?' hit':''}"><td>${RN[k]}</td><td>${esc(x[1])}</td></tr>`}).join('')}</tbody></table>`+
   (d.notes?`<h4>Hinweise</h4><ul>${d.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:'')+
+  (d.lit?`<h4>Weitere Quellen, nicht aus der Fachinformation</h4><ul>${d.lit.map(l=>`<li><a href="${esc(l[2])}" target="_blank" rel="noopener">${esc(l[0])}</a>: ${esc(l[1])}</li>`).join('')}</ul><p class="k">Dosen dort können über die Zulassung hinausgehen. Einmal maschinell ausgelesen, vor Anwendung in der Quelle prüfen.</p>`:'')+
   `</section><section class="sec"><h3>Referenzen</h3><ol>${d.src.map(x=>`<li><a href="${esc(x[2])}" target="_blank" rel="noopener">${/^EMA/.test(x[0])?'':'Fachinformation '}${esc(x[0])}</a>${x[1]?', '+esc(/Kopie/.test(x[1])?x[1]:'Stand '+x[1]):''}</li>`).join('')}</ol></section>`;
 }
 function draw(){
@@ -207,7 +208,7 @@ function parse(t){
   for(const d of o.drugs){
     if(!/^[a-z0-9-]+$/.test(d.id)||d.id==='liste'||typeof d.n!=='string'||!d.n||typeof d.norm!=='string'||!Array.isArray(d.src))throw 0;
     if(!(d.b==='gen'?ok(d.gen):d.b in UN&&Array.isArray(d.rows)&&d.rows.every(r=>['ok','red','no','gap'].includes(r[3])&&typeof r[4]==='string')))throw 0;
-    if(['hd','pd','crrt'].some(k=>d[k]&&!ok(d[k]))||d.src.some(x=>!/^https:\/\//.test(x[2])))throw 0;
+    if(['hd','pd','crrt'].some(k=>d[k]&&!ok(d[k]))||d.src.some(x=>!/^https:\/\//.test(x[2]))||(d.lit&&!d.lit.every(x=>/^https:\/\//.test(x[2]))))throw 0;
   }
   return o;
 }
