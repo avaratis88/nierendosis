@@ -78,7 +78,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 <details id="hist"><summary>Update-Historie</summary><ul id="histl"></ul></details></div></footer>
 <button type="button" id="down" aria-label="Ganz nach unten" hidden>↓</button>
 <script>
-let DRUGS=[],PK={},OFFEN=[],VERLAUF=[];
+let DRUGS=[],PK={},OFFEN=[];
 const num=s=>{const v=parseFloat(String(s).trim().replace(',','.'));return Number.isFinite(v)&&v>0?v:null};
 function kidney(p){ // p: sex,age,kg,cm,cr (mg/dl),wt; Formeln: Cockcroft-Gault 1976, CKD-EPI 2021, Devine, Mosteller
   const o={},f=p.sex==='w';
@@ -146,7 +146,7 @@ function result(d,s){
   return{t:d.rows[h[0]][4],st:d.rows[h[0]][3],w,h};
 }
 let cur='',letter='';
-// Änderungen an der App selbst (Uhrzeit Europe/Berlin); Inhaltsstände kommen aus VERLAUF
+// Änderungen an der App selbst (Uhrzeit Europe/Berlin); Wirkstoffstände gehören nicht hinein
 const APP=[['2026-12-23 14:26','Erste Version der App'],['2026-12-23 15:18','Button „txt einfügen“, Datei oder Zwischenablage'],['2026-12-23 15:28','Neues App-Symbol (Niere)'],['2026-12-23 16:00','„txt einfügen“ nach dem Laden unter der Liste'],['2026-12-23 16:03','Button zum Springen ans Seitenende'],['2026-12-23 19:48','Weißer Button im Kopf entfernt, Update-Historie ergänzt'],['2026-12-23 20:44','Installationsanleitung für iPhone und Android ergänzt'],['2026-12-23 20:46','Anleitung steht ganz oben, solange keine txt geladen ist']];
 // Ohne geladene Inhalte steht die Anleitung offen ganz oben, sonst unten im Fuß
 function placeHelp(){
@@ -155,7 +155,7 @@ function placeHelp(){
   h.open=!has;
 }
 function history_(){
-  $('histl').innerHTML=[...APP,...VERLAUF].sort((a,b)=>b[0].localeCompare(a[0])).map(([t,x])=>`<li>${esc(t.replace(/(\d+)-(\d+)-(\d+) /,'$3.$2.$1, '))} Uhr: ${esc(x)}</li>`).join('');
+  $('histl').innerHTML=[...APP].sort((a,b)=>b[0].localeCompare(a[0])).map(([t,x])=>`<li>${esc(t.replace(/(\d+)-(\d+)-(\d+) /,'$3.$2.$1, '))} Uhr: ${esc(x)}</li>`).join('');
 }
 let S=[],L1=new Set();
 function refresh(){
@@ -212,7 +212,7 @@ function parse(t){
   return o;
 }
 function use(o){
-  DRUGS=o.drugs;PK=o.pk;VERLAUF=(Array.isArray(o.verlauf)?o.verlauf:[]).filter(e=>Array.isArray(e)&&typeof e[0]==='string'&&typeof e[1]==='string');OFFEN=(o.offen||[]).filter(n=>typeof n==='string'&&n);refresh();placeHelp();
+  DRUGS=o.drugs;PK=o.pk;OFFEN=(o.offen||[]).filter(n=>typeof n==='string'&&n);refresh();placeHelp();
   $('stand').textContent=o.stand?'Stand der Inhalte: '+o.stand:'';
 }
 function panel(open){
