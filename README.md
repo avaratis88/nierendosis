@@ -1,6 +1,6 @@
 # Nierendosis
 
-Nachschlagen von Dosisanpassungen bei Niereninsuffizienz und Nierenersatzverfahren nach Fachinformation, als App für den Home-Bildschirm. Nur für Fachpersonal, kein Medizinprodukt, nicht pharmazeutisch gegengeprüft.
+Nachschlagen von Dosisanpassungen bei Niereninsuffizienz und Nierenersatzverfahren nach Fachinformation, dazu Teilbarkeit, Mörsern und Sondengabe peroraler Präparate aus Hersteller- und Klinikapothekenlisten. Als App für den Home-Bildschirm. Nur für Fachpersonal, kein Medizinprodukt, nicht pharmazeutisch gegengeprüft.
 
 Die Inhalte liegen **nicht** in diesem Repository. Sie werden einmal in der App eingefügt (Datei `nierendosis-inhalte.txt`) und bleiben lokal auf dem Gerät.
 
