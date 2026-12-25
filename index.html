@@ -35,7 +35,7 @@ dl{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);margin:0;borde
 h2{font-size:32px;line-height:1.05;margin:0 0 12px;overflow-wrap:anywhere}dd,td,li,.let a,.off{overflow-wrap:anywhere}h3{font-size:18px;margin:26px 0 6px}
 #ans{background:var(--sel);border-radius:8px;padding:16px;margin:16px 0}#ans p{margin:0;font-size:20px;line-height:1.35;font-weight:700}#ans small{display:block;font-size:14px;margin-bottom:6px}#ans.no p{color:var(--red)}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut)}td:first-child{width:32%;font-weight:700}
-tr.hit td{background:var(--hit)}.k{font-size:14px;color:var(--mut)}#teil{border:1px solid var(--line);border-radius:6px;padding:0 10px;margin:12px 0}#teil summary{width:auto;border:0;padding:10px 0}table.teil.s5{table-layout:fixed;font-size:13px}table.teil.s5 th,table.teil.s5 td{padding:6px 2px}table.teil.s5 th{font-size:12px}table.teil.s5 td:first-child{width:auto}table.teil.s5 th:first-child{width:28%}.alt{color:#b00020;border:1px solid currentColor;border-radius:4px;padding:0 5px;font-size:13px}table.teil{font-size:14px}table.teil th,table.teil td{padding:7px 4px;overflow-wrap:anywhere;hyphens:auto}.favs{display:flex;flex-wrap:wrap;gap:8px}.favs a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--mut);border-radius:6px}.wts{flex-basis:100%}.wts button{min-height:44px;margin:4px 6px 0 0;padding:0 12px;font:inherit;color:inherit;background:transparent;border:1px solid #ffffff88;border-radius:6px;cursor:pointer}.wts button[aria-pressed=true]{background:#fff;color:#0b3f8a;font-weight:700}#flow{border-left:4px solid var(--blue);padding-left:12px}td div+div{margin-top:4px}ul{padding-left:20px;margin:6px 0}a{color:var(--link)}
+tr.hit td{background:var(--hit)}.k{font-size:14px;color:var(--mut)}#teil{border:1px solid var(--line);border-radius:6px;padding:0 10px;margin:12px 0}#teil summary{width:auto;border:0;padding:10px 0}#video{width:100%;max-height:60vh;border-radius:6px;background:#000}a.btn{display:inline-block;text-decoration:none}.med{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:8px 0}.med.red,.med.no{border-left:6px solid #b3261e}.med.frei,.med.offen{border-left:6px solid #b7791f}.med p{margin:4px 0}table.teil.s5{table-layout:fixed;font-size:13px}table.teil.s5 th,table.teil.s5 td{padding:6px 2px}table.teil.s5 th{font-size:12px}table.teil.s5 td:first-child{width:auto}table.teil.s5 th:first-child{width:28%}.alt{color:#b00020;border:1px solid currentColor;border-radius:4px;padding:0 5px;font-size:13px}table.teil{font-size:14px}table.teil th,table.teil td{padding:7px 4px;overflow-wrap:anywhere;hyphens:auto}.favs{display:flex;flex-wrap:wrap;gap:8px}.favs a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--mut);border-radius:6px}.wts{flex-basis:100%}.wts button{min-height:44px;margin:4px 6px 0 0;padding:0 12px;font:inherit;color:inherit;background:transparent;border:1px solid #ffffff88;border-radius:6px;cursor:pointer}.wts button[aria-pressed=true]{background:#fff;color:#0b3f8a;font-weight:700}#flow{border-left:4px solid var(--blue);padding-left:12px}td div+div{margin-top:4px}ul{padding-left:20px;margin:6px 0}a{color:var(--link)}
 textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--mut);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink)}.btn{min-height:44px;padding:0 18px;font:inherit;background:var(--blue);color:#fff;border:0;border-radius:6px;cursor:pointer}#file{height:auto;padding:8px 0;border:0}.off{display:flex;align-items:center;min-height:44px;font-size:18px;color:var(--mut)}.off::after{content:'○';font-size:12px;margin-left:5px}#impbar{margin-top:32px}[hidden]{display:none!important}
 footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--mut)}footer p{max-width:85ch;margin:0 0 8px}
 @media(max-width:560px){dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:2px}}@media print{header,.back,footer,#down{display:none}}
@@ -62,8 +62,13 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 <div><label for="uo">Urin in 24 h (ml)</label><input id="uo" inputmode="numeric" autocomplete="off"></div></div></details>
 <div id="out" aria-live="polite"></div><p id="msg"></p></div></header>
 <main class="in" id="top"><section id="home"><p class="lead">Dosisangaben für Erwachsene mit eingeschränkter Nierenfunktion, je Wirkstoff aus der Fachinformation. Neu: Teilen, Mörsern und Sondengabe peroraler Präparate aus Hersteller- und Klinikapothekenlisten (soweit gelistet).</p>
-<div id="fav"></div><h2>Arzneistoffliste</h2><p id="count" class="k"></p><input id="q" type="search" placeholder="Wirkstoff oder Handelsname" aria-label="Suche"><nav id="az" aria-label="Buchstaben"></nav><div id="list"></div></section>
+<p id="planlink" hidden><a class="btn" href="#plan">Medikationsplan scannen</a></p><div id="fav"></div><h2>Arzneistoffliste</h2><p id="count" class="k"></p><input id="q" type="search" placeholder="Wirkstoff oder Handelsname" aria-label="Suche"><nav id="az" aria-label="Buchstaben"></nav><div id="list"></div></section>
 <article id="det"></article>
+<section id="plan" hidden><a class="back" href="#liste">Zurück zur Liste</a><h2 style="margin-top:20px">Medikationsplan scannen</h2>
+<p class="k">Liest den viereckigen Code (Data Matrix) des bundeseinheitlichen Medikationsplans. Alles bleibt auf diesem Gerät: Es wird nichts gesendet oder gespeichert, Patientendaten werden nicht angezeigt.</p>
+<p><button type="button" id="cam" class="btn">Kamera starten</button> <button type="button" id="shot" class="btn">Foto aufnehmen oder wählen</button> <button type="button" id="planreset" class="btn" hidden>Plan verwerfen</button></p>
+<input type="file" id="img" accept="image/*" hidden><video id="video" playsinline muted hidden></video>
+<p id="planmsg" role="status"></p><div id="planout"></div></section>
 <section id="imp" hidden><h2>.txt einfügen</h2><p>Die Datei <b>nierendosis-inhalte.txt</b> auswählen. Die Inhalte bleiben nur auf diesem Gerät gespeichert.</p>
 <p><button type="button" id="pick" class="btn">Datei auswählen</button> <button type="button" id="clip" class="btn">Aus Zwischenablage einfügen</button></p>
 <input type="file" id="file" accept=".txt,.json,text/plain,application/json" hidden>
@@ -109,6 +114,46 @@ function hits(d,v){
   const a=m(v);return a.length?a:m(d.b==='scr'?Math.round(v):Math.floor(v));
 }
 if(typeof module!=='undefined')module.exports={num,kidney,hits,lim};
+
+// Medikationsplan (BMP): Wirkstoffe aus dem Plan den Einträgen der App zuordnen. Reine Funktionen, keine Speicherung.
+const bmpNorm=s=>String(s||'').toLowerCase().replace(/\(.*?\)/g,' ').replace(/ (i\.v\.|i\.v\.\/s\.[cl]\.|oral|retard|inhalativ)(?= |$)/g,' ').replace(/[^a-zäöüß0-9/]/g,'');
+const SALZ=/[ -]?(hydrochlorid|dihydrochlorid|hydrobromid|succinat|tartrat|hemitartrat|besilat|besylat|mesilat|maleat|fumarat|hemifumarat|sulfat|citrat|acetat|phosphat|nitrat|natrium|kalium|calcium|magnesium|monohydrat|dihydrat|trihydrat|hemihydrat|sesquihydrat|hydrat|wasserfrei)$/i;
+const BMP_ALIAS={natriumvalproat:'valproinsäure',valproat:'valproinsäure',sulfamethoxazol:'cotrimoxazol',trimethoprimsulfamethoxazol:'cotrimoxazol',metamizolnatrium:'metamizol',asa:'acetylsalicylsäure',hct:'hydrochlorothiazid',levothyroxinnatrium:'levothyroxin'};
+function bmpIndex(drugs){
+  const names=new Map(),brands=new Map();
+  const oralZuerst=[...drugs].sort((a,b)=>(/i\.v\./.test(a.n)-/i\.v\./.test(b.n))||(/oral|retard/.test(b.n)-/oral|retard/.test(a.n)));
+  for(const d of oralZuerst){
+    const k=bmpNorm(d.n);if(!names.has(k))names.set(k,d);
+    for(const w of String(d.a||'').split(/[ ,]+/)){const b=bmpNorm(w);if(b.length>=3&&!brands.has(b))brands.set(b,d)}
+  }
+  return{names,brands};
+}
+function bmpFind(ix,w){
+  let s=String(w||'').trim();
+  for(;;){
+    const k=bmpNorm(s),d=ix.names.get(BMP_ALIAS[k]?bmpNorm(BMP_ALIAS[k]):k);if(d)return d;
+    const t=s.replace(SALZ,'').trim();if(t===s||bmpNorm(t).length<4)return null;s=t;
+  }
+}
+// med: {pzn,name,w:[Wirkstoffnamen]} -> [{d,label,brand}] ; d=null heißt: Wirkstoff bekannt, aber nicht in der App
+function bmpMatch(ix,med){
+  if(med.w.length){
+    const base=med.w.map(w=>bmpFind(ix,w));
+    if(med.w.length>1){
+      const have=med.w.map(w=>{let s=w;for(;;){const t=s.replace(SALZ,'').trim();if(t===s||t.length<4)return bmpNorm(s);s=t}});
+      for(const[k,d]of ix.names){
+        const p=k.split('/');
+        if(p.length>1&&p.every(x=>have.some(h=>h===x)))return[{d,label:med.w.join(' + ')},...med.w.filter((w,i)=>!p.includes(have[i])).map(w=>({d:bmpFind(ix,w),label:w}))];
+      }
+    }
+    const out=med.w.map((w,i)=>({d:base[i],label:w}));
+    return out.filter((x,i)=>!x.d||out.findIndex(y=>y.d===x.d)===i);
+  }
+  const first=bmpNorm(String(med.name||'').split(/[ ®-]+/)[0]);
+  if(first){const d=ix.names.get(first)||ix.brands.get(first);if(d)return[{d,label:med.name,brand:true}]}
+  return[];
+}
+if(typeof module!=='undefined')module.exports={bmpNorm,bmpIndex,bmpFind,bmpMatch};
 
 {
 const WEB=typeof INHALT==='undefined';
@@ -170,7 +215,7 @@ function favs(){
 }
 let cur='',letter='';
 // Änderungen an der App selbst (Uhrzeit Europe/Berlin); Wirkstoffstände gehören nicht hinein
-const APP=[['2026-12-25 10:05','Weitere Quellen jetzt auch bei einzelnen Nicht-Antibiotika'],['2026-12-25 09:55','Kleinere Textdatei'],['2026-12-25 09:38','Beschriftung „.txt einfügen“'],['2026-12-25 09:35','Hinweis beim txt einfügen: reinen Text kopieren und einfügen'],['2026-12-25 09:40','PUREN als weitere Liste (mit Sondengabe)'],['2026-12-25 09:30','Kerbe zählt nicht mehr als „teilbar“'],['2026-12-25 09:20','Teilen, Mörsern und Sonde als Kurzstatus oben zum Aufklappen'],['2026-12-25 09:15','Neuer Abschnitt „Teilen und Mörsern“ auf der Wirkstoffseite (perorale Präparate)'],['2026-12-24 23:09','SLED, Effluatrate, CrCl-Vergleich nach Gewicht, Zielspiegel und Aufsättigung, Favoriten'],['2026-12-24 22:28','Neuer Abschnitt „Weitere Quellen“ auf der Wirkstoffseite (Antiinfektiva)'],['2026-12-23 14:26','Erste Version der App'],['2026-12-23 15:18','Button „txt einfügen“, Datei oder Zwischenablage'],['2026-12-23 15:28','Neues App-Symbol (Niere)'],['2026-12-23 16:00','„txt einfügen“ nach dem Laden unter der Liste'],['2026-12-23 16:03','Button zum Springen ans Seitenende'],['2026-12-23 19:48','Weißer Button im Kopf entfernt, Update-Historie ergänzt'],['2026-12-23 20:44','Installationsanleitung für iPhone und Android ergänzt'],['2026-12-23 20:46','Anleitung steht ganz oben, solange keine txt geladen ist']];
+const APP=[['2026-12-25 10:20','Neu: Medikationsplan scannen und mit der Nierenfunktion abgleichen'],['2026-12-25 10:05','Weitere Quellen jetzt auch bei einzelnen Nicht-Antibiotika'],['2026-12-25 09:55','Kleinere Textdatei'],['2026-12-25 09:38','Beschriftung „.txt einfügen“'],['2026-12-25 09:35','Hinweis beim txt einfügen: reinen Text kopieren und einfügen'],['2026-12-25 09:40','PUREN als weitere Liste (mit Sondengabe)'],['2026-12-25 09:30','Kerbe zählt nicht mehr als „teilbar“'],['2026-12-25 09:20','Teilen, Mörsern und Sonde als Kurzstatus oben zum Aufklappen'],['2026-12-25 09:15','Neuer Abschnitt „Teilen und Mörsern“ auf der Wirkstoffseite (perorale Präparate)'],['2026-12-24 23:09','SLED, Effluatrate, CrCl-Vergleich nach Gewicht, Zielspiegel und Aufsättigung, Favoriten'],['2026-12-24 22:28','Neuer Abschnitt „Weitere Quellen“ auf der Wirkstoffseite (Antiinfektiva)'],['2026-12-23 14:26','Erste Version der App'],['2026-12-23 15:18','Button „txt einfügen“, Datei oder Zwischenablage'],['2026-12-23 15:28','Neues App-Symbol (Niere)'],['2026-12-23 16:00','„txt einfügen“ nach dem Laden unter der Liste'],['2026-12-23 16:03','Button zum Springen ans Seitenende'],['2026-12-23 19:48','Weißer Button im Kopf entfernt, Update-Historie ergänzt'],['2026-12-23 20:44','Installationsanleitung für iPhone und Android ergänzt'],['2026-12-23 20:46','Anleitung steht ganz oben, solange keine txt geladen ist']];
 // Ohne geladene Inhalte steht die Anleitung offen ganz oben, sonst unten im Fuß
 function placeHelp(){
   const h=$('help'),has=DRUGS.length>0;
@@ -231,9 +276,96 @@ function draw(){
     o.push('<div class="wts">CrCl nach Gewicht: '+[['ist','Ist'],['ideal','Ideal'],['adj','Angepasst']].map(([w,t])=>{const c=kidney({...s.p,wt:w}).crcl;return c?`<button type="button" data-w="${w}" aria-pressed="${s.p.wt===w}">${t} ${de(c)}</button>`:''}).join('')+'</div>');
   }
   $('effbox').hidden=s.r!=='crrt';
-  {const h=o.join('');if($('out').dataset.h!==h){$('out').dataset.h=h;$('out').innerHTML=h}}$('msg').textContent=s.m.join(' ');detail(s);
+  {const h=o.join('');if($('out').dataset.h!==h){$('out').dataset.h=h;$('out').innerHTML=h}}$('msg').textContent=s.m.join(' ');detail(s);if(WEB)planDraw(s);
 }
-function route(){const x=location.hash.slice(1);cur=DRUGS.some(d=>d.id===x)?x:'';$('home').hidden=!!cur;$('det').hidden=!cur;list();favs();draw();if(WEB)panel(!DRUGS.length);if(cur)$('det').scrollIntoView();else scrollTo(0,0)}
+// Medikationsplan: nur im Arbeitsspeicher
+let PLAN=null,stream=null,zx=null;
+function planRead(xml){
+  const x=new DOMParser().parseFromString(xml,'text/xml'),mp=x.documentElement;
+  if(!mp||mp.nodeName!=='MP'||x.getElementsByTagName('parsererror').length)return null;
+  const a=(e,k)=>e.getAttribute(k)||'';
+  return{id:a(mp,'U'),page:+a(mp,'a')||1,total:+a(mp,'z')||1,
+    meds:[...x.getElementsByTagName('M')].map(m=>({pzn:a(m,'p'),name:a(m,'a'),w:[...m.getElementsByTagName('W')].map(w=>a(w,'w')).filter(Boolean),s:[...m.getElementsByTagName('W')].map(w=>a(w,'s')).filter(Boolean).join(' / '),
+      dose:a(m,'t')||(['m','d','v','h'].some(k=>a(m,k))?['m','d','v','h'].map(k=>a(m,k)||'0').join('-'):'')})),
+    other:[...x.getElementsByTagName('X'),...x.getElementsByTagName('R')].map(e=>a(e,'t')).filter(Boolean)};
+}
+function planAdd(codes){
+  let n=0;
+  for(const c of codes){
+    const head=new TextDecoder('windows-1252').decode(c.bytes.slice(0,100)),p=planRead(new TextDecoder(/encoding=["']utf-8/i.test(head)?'utf-8':'windows-1252').decode(c.bytes));
+    if(!p)continue;n++;
+    if(!PLAN||PLAN.id!==p.id||PLAN.total!==p.total)PLAN={id:p.id,total:p.total,pages:{}};
+    PLAN.pages[p.page]=p;
+  }
+  $('planmsg').textContent=n?'':'Das ist kein Medikationsplan-Code.';
+  if(n){$('calc').open=true;draw()}
+  return n;
+}
+function planDraw(s){
+  $('planreset').hidden=!PLAN;
+  if(!PLAN){$('planout').innerHTML='';return}
+  const ix=bmpIndex(DRUGS),pages=Object.keys(PLAN.pages).map(Number).sort((a,b)=>a-b).map(k=>PLAN.pages[k]),value=!!(s.k.crcl||s.k.gfr||s.k.scr||s.r);
+  const G={an:['Anpassen oder nicht empfohlen',[]],frei:['Selbst prüfen: nur Freitext, keine GFR-Stufen',[]],offen:['Nicht bewertbar',[]],fehlt:['Nicht erfasst: keine Aussage möglich',[]],unk:['Nicht erkannt: keine Aussage möglich',[]],ok:['Laut Fachinformation keine Anpassung',[]]};
+  for(const m of pages.flatMap(p=>p.meds)){
+    const plan=`<p class="k">Plan: ${esc([m.name,m.w.join(' + '),m.s,m.dose].filter(Boolean).join(' · ')||'ohne Angaben')}</p>`,hits_=bmpMatch(ix,m);
+    if(!hits_.length){G.unk[1].push(`<div class="med offen"><b>${esc(m.name||'PZN '+(m.pzn||'unbekannt'))}</b>${plan}<p>${m.pzn&&!m.name?`Im Code steht nur die PZN ${esc(m.pzn)}. Wirkstoff auf dem Ausdruck nachsehen und in der Liste suchen.`:'Kein Wirkstoff zuordenbar.'}</p></div>`);continue}
+    for(const h of hits_){
+      const d=h.d;
+      if(!d){G.fehlt[1].push(`<div class="med offen"><b>${esc(h.label)}</b>${plan}</div>`);continue}
+      let r=s.err?{t:'Eingabe prüfen',st:''}:(value||d.b==='gen')?result(d,s):null,g;
+      if(!r)r={t:'Nierenfunktion oben eingeben',st:''},g='offen';
+      else if(r.need||!r.st||r.st==='gap')g='offen';
+      else if(r.st==='ok')g='ok';
+      else g=(d.b==='gen'&&!s.r)?'frei':'an';
+      const k=(PK[d.id]||{}).k;
+      G[g][1].push(`<div class="med ${g==='an'?'red':g}"><a href="#${d.id}"><b>${esc(d.n)}</b></a>${h.brand?' <span class="k">über den Handelsnamen zugeordnet, prüfen</span>':''}${/i\.v\./.test(d.n)?' <span class="k">Angabe gilt für i.v.</span>':''}${plan}<p><small>${esc(r.w||'')}</small></p><p>${r.t.split('|').map(esc).join('<br>')}</p>${k?`<p><b>Kontraindikation:</b> ${esc(k)}</p>`:''}</div>`);
+    }
+  }
+  const other=pages.flatMap(p=>p.other);
+  $('planout').innerHTML=(pages.length<PLAN.total?`<p><b>Erst ${pages.length} von ${PLAN.total} Seiten gelesen.</b> Bitte auch die anderen Codes scannen.</p>`:'')+
+    Object.entries(G).filter(([,v])=>v[1].length).map(([,v])=>`<h3>${v[0]} (${v[1].length})</h3>${v[1].join('')}`).join('')+
+    (other.length?`<h3>Freitext im Plan, nicht geprüft</h3><ul>${other.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'')+
+    '<p class="k">Der Plan kann unvollständig oder veraltet sein. Keine Interaktions- oder Dosisprüfung: Die verordnete Dosis bitte selbst mit der Angabe vergleichen.</p>';
+}
+function loadScript(src){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.append(e)})}
+async function reader(){
+  if(!zx){
+    if(!window.ZXingWASM)await loadScript('zxing.js');
+    await ZXingWASM.prepareZXingModule({overrides:{locateFile:(p,pre)=>p.endsWith('.wasm')?'zxing_reader.wasm':pre+p},fireImmediately:true});
+    zx=img=>ZXingWASM.readBarcodes(img,{formats:['DataMatrix'],tryHarder:true,maxNumberOfSymbols:3});
+  }
+  return zx;
+}
+function camStop(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('video').hidden=true;$('cam').textContent='Kamera starten'}
+async function camStart(){
+  if(stream)return camStop();
+  try{
+    const read=await reader();
+    const st=stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}});
+    const v=$('video'),c=document.createElement('canvas');v.srcObject=st;v.hidden=false;$('cam').textContent='Kamera stoppen';await v.play();
+    $('planmsg').textContent='Code ruhig und formatfüllend ins Bild halten.';
+    while(stream===st){
+      if(v.videoWidth){
+        c.width=v.videoWidth;c.height=v.videoHeight;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(v,0,0);
+        const r=await read(g.getImageData(0,0,c.width,c.height));
+        if(stream===st&&r.length&&planAdd(r)){camStop();break}
+      }
+      await new Promise(f=>setTimeout(f,200));
+    }
+  }catch{camStop();$('planmsg').textContent='Kamera nicht nutzbar. Bitte „Foto aufnehmen oder wählen“ verwenden.'}
+}
+if(WEB){
+  $('cam').addEventListener('click',camStart);
+  $('shot').addEventListener('click',()=>$('img').click());
+  $('img').addEventListener('change',async e=>{
+    const f=e.target.files[0];e.target.value='';if(!f)return;camStop();$('planmsg').textContent='Lese Foto …';
+    try{const r=await(await reader())(f);if(r.length)planAdd(r);else $('planmsg').textContent='Kein Code gefunden. Näher heran, gerade von oben und ohne Spiegelung fotografieren.'}
+    catch{$('planmsg').textContent='Das Foto konnte nicht gelesen werden.'}
+  });
+  $('planreset').addEventListener('click',()=>{PLAN=null;$('planmsg').textContent='';$('reset').click()});
+  addEventListener('pagehide',camStop);document.addEventListener('visibilitychange',()=>{if(document.hidden)camStop()});
+}
+function route(){const x=location.hash.slice(1),pl=x==='plan'&&WEB&&DRUGS.length>0;cur=DRUGS.some(d=>d.id===x)?x:'';if(!pl)camStop();$('plan').hidden=!pl;$('planlink').hidden=!(WEB&&DRUGS.length);$('home').hidden=!!cur||pl;$('det').hidden=!cur;list();favs();draw();if(WEB)panel(!DRUGS.length);if(pl)$('impbar').hidden=true;if(cur&&PLAN)$('det').querySelector('.back').href='#plan',$('det').querySelector('.back').textContent='Zurück zum Medikationsplan';if(cur||pl)$(cur?'det':'plan').scrollIntoView();else scrollTo(0,0)}
 $('out').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(b){$('wt').value=b.dataset.w;draw()}});
 $('det').addEventListener('click',e=>{if(!e.target.closest('#favbtn'))return;FAV=FAV.includes(cur)?FAV.filter(x=>x!==cur):[...FAV,cur];try{localStorage.setItem(FKEY,JSON.stringify(FAV))}catch{}draw();favs();$('favbtn').focus()});
 $('q').addEventListener('input',()=>{letter='';list()});
@@ -243,7 +375,7 @@ function jump(){const e=document.documentElement;$('down').hidden=$('home').hidd
 $('down').addEventListener('click',()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'}));
 addEventListener('scroll',jump,{passive:true});addEventListener('resize',jump);new ResizeObserver(jump).observe(document.body);
 for(const e of document.querySelectorAll('input,select')){e.addEventListener('input',draw);e.addEventListener('change',draw)}
-$('reset').addEventListener('click',()=>{for(const i of['sex','age','kg','cm','cr','man','eff','uo'])$(i).value='';$('wt').value='ist';$('r0').checked=true;draw()});
+$('reset').addEventListener('click',()=>{PLAN=null;for(const i of['sex','age','kg','cm','cr','man','eff','uo'])$(i).value='';$('wt').value='ist';$('r0').checked=true;draw()});
 // Web-Fassung: Inhalte kommen aus einer eingefügten Textdatei und bleiben im Gerät gespeichert.
 const KEY='nierendosis-inhalte';
 function parse(t){
