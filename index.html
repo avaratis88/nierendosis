@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nierendosis">
 <link rel="icon" type="image/png" href="icon-192.png?v=3"><link rel="apple-touch-icon" href="icon-180.png?v=3"><link rel="manifest" href="manifest.json">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1420);--ink:light-dark(#10151f,#eef2f8);--mut:light-dark(#4d5767,#a9b4c6);--line:light-dark(#d5dae3,#2b3547);--blue:light-dark(#0b3f8a,#12305f);--sel:light-dark(#dfeaff,#1b335c);--hit:light-dark(#ffe680,#5b4a00);--red:light-dark(#b3142a,#ff8b98);--link:light-dark(#0b4fb3,#8ebcff)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1420);--ink:light-dark(#10151f,#eef2f8);--mut:light-dark(#4d5767,#a9b4c6);--line:light-dark(#d5dae3,#2b3547);--blue:light-dark(#0b3f8a,#12305f);--sel:light-dark(#dfeaff,#1b335c);--hit:light-dark(#ffe680,#5b4a00);--red:light-dark(#b3142a,#ff8b98);--link:light-dark(#0b4fb3,#8ebcff);--btn:light-dark(#0b3f8a,#3467b8);--okb:light-dark(#dcf3e2,#12402a);--okl:light-dark(#1c7a3e,#5cc98a);--adb:light-dark(#ffeccc,#4d3405);--adl:light-dark(#a35a00,#f0b04a);--nob:light-dark(#fde0e3,#521620);--gab:light-dark(#e9ecf1,#28313f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Atkinson Hyperlegible',Verdana,sans-serif;overflow-x:clip}
@@ -25,23 +25,23 @@ fieldset{border:0;margin:16px 0 0;padding:0}.seg{display:flex;flex-wrap:wrap;gap
 #out{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:18px;align-items:baseline}#out b{font-size:30px;line-height:1.1}#out div{font-size:14px}
 #msg{margin:10px 0 0;font-size:15px;max-width:80ch}#reset{height:44px;font:inherit;background:none;color:#fff;border:1px solid #ffffff88;border-radius:6px;cursor:pointer;align-self:end}
 h1 a{color:inherit;text-decoration:none}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;width:fit-content;padding:0 14px;border:1px solid #ffffff88;border-radius:6px}summary::before{content:"+";font-size:22px;margin-right:10px}details[open] summary{margin-bottom:16px}details[open] summary::before{content:"–"}
-footer summary,#help summary{border-color:var(--line)}main>#help{margin:0 0 24px}#help{margin-bottom:8px}#help ol{padding-left:20px;max-width:85ch}#hist ul{max-width:85ch}#file[hidden]{display:none}#down{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;font-size:26px;line-height:1;background:var(--blue);color:#fff;border:1px solid #ffffff88;box-shadow:0 2px 8px #0006;cursor:pointer}#down[hidden]{display:none}#imp .btn{margin:0 4px 8px 0}#out:empty,#msg:empty{display:none}main{padding-block:24px 48px;min-height:60vh}.lead{margin:0 0 20px;max-width:65ch}
+footer summary,#help summary{border-color:var(--line)}main>#help{margin:0 0 24px}#help{margin-bottom:8px}#help ol{padding-left:20px;max-width:85ch}#hist ul{max-width:85ch}#file[hidden]{display:none}#down{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;font-size:26px;line-height:1;background:var(--btn);color:#fff;border:1px solid #ffffff88;box-shadow:0 2px 8px #0006;cursor:pointer}#down[hidden]{display:none}#imp .btn{margin:0 4px 8px 0}#out:empty,#msg:empty{display:none}main{padding-block:24px 48px;min-height:60vh}.lead{margin:0 0 20px;max-width:65ch}
 #q{border-color:var(--mut);max-width:460px}
-#az{display:flex;flex-wrap:wrap;margin:14px 0 8px}#az button,#az span{font:inherit;font-weight:700;width:38px;height:44px;border:0;background:none;color:var(--link);display:grid;place-items:center;padding:0;border-radius:6px}#az button{cursor:pointer}#az button.all{width:auto;padding:0 12px}#az button[aria-pressed=true]{background:var(--blue);color:#fff}#az span{color:var(--line);font-weight:400}
+#az{display:flex;flex-wrap:wrap;margin:14px 0 8px}#az button,#az span{font:inherit;font-weight:700;width:38px;height:44px;border:0;background:none;color:var(--link);display:grid;place-items:center;padding:0;border-radius:6px}#az button{cursor:pointer}#az button.all{width:auto;padding:0 12px}#az button[aria-pressed=true]{background:var(--btn);color:#fff}#az span{color:var(--mut);opacity:.5;font-weight:400}
 .let{display:grid;grid-template-columns:44px minmax(0,1fr);border-top:1px solid var(--line);padding:8px 0}.let>b{font-size:24px;line-height:44px;color:var(--link)}.let div{display:flex;flex-wrap:wrap;column-gap:22px}.let a{display:flex;align-items:center;min-height:44px;font-size:18px}
-.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--blue);color:#fff;text-decoration:none;border-radius:6px}
-.sec{border-top:4px solid var(--blue);margin-top:28px;padding-top:14px}.sec h3{margin:0 0 8px;font-size:22px}h4{margin:20px 0 4px;font-size:16px}
-dl{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);margin:0;border-top:4px solid var(--blue)}dt,dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}dt{font-weight:700;padding-right:14px}.nil{color:var(--mut)}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--btn);color:#fff;text-decoration:none;border-radius:6px}
+.sec{border-top:4px solid var(--btn);margin-top:28px;padding-top:14px}.sec h3{margin:0 0 8px;font-size:22px}h4{margin:20px 0 4px;font-size:16px}
+dl{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);margin:0;border-top:4px solid var(--btn)}dt,dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}dt{font-weight:700;padding-right:14px}.nil{color:var(--mut)}
 h2{font-size:32px;line-height:1.05;margin:0 0 12px;overflow-wrap:anywhere}dd,td,li,.let a,.off{overflow-wrap:anywhere}h3{font-size:18px;margin:26px 0 6px}
-#ans{background:var(--sel);border-radius:8px;padding:16px;margin:16px 0}#ans p{margin:0;font-size:20px;line-height:1.35;font-weight:700}#ans small{display:block;font-size:14px;margin-bottom:6px}#ans.no p{color:var(--red)}
+#ans{background:var(--sel);border-radius:8px;padding:16px;margin:16px 0}#ans p{margin:0;font-size:20px;line-height:1.35;font-weight:700}#ans small{display:block;font-size:14px;margin-bottom:6px}#ans{border-left:6px solid var(--btn)}#ans .st{display:inline-block;margin-right:8px;font-size:16px}#ans.ok{background:var(--okb);border-color:var(--okl)}#ans.red{background:var(--adb);border-color:var(--adl)}#ans.no{background:var(--nob);border-color:var(--red)}#ans.gap{background:var(--gab);border-color:var(--mut);border-left-style:dashed}#ans.no p,#ans.no .st{color:var(--red)}.sec dl{border-top:0}table.rrt td:first-child{width:37%}#plan .btn{margin:0 4px 8px 0}#calcok{margin-top:16px;background:#fff;color:#0b3f8a;font-weight:700}#calct{padding:8px 0}#down{transition:opacity .3s}#down.aus:not(:focus-visible){opacity:0;pointer-events:none}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut)}td:first-child{width:32%;font-weight:700}
-tr.hit td{background:var(--hit)}.k{font-size:14px;color:var(--mut)}#teil{border:1px solid var(--line);border-radius:6px;padding:0 10px;margin:12px 0}#teil summary{width:auto;border:0;padding:10px 0}#video{width:100%;max-height:60vh;border-radius:6px;background:#000}a.btn{display:inline-flex;align-items:center;text-decoration:none}#news{display:flex;gap:10px;align-items:center;border:2px solid #0b3f8a;border-radius:6px;padding:8px 10px;margin:12px 0}#news[hidden]{display:none}#news p{margin:0;flex:1}.med{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:8px 0}.med.red,.med.no{border-left:6px solid #b3261e}.med.frei,.med.offen{border-left:6px solid #b7791f}.med p{margin:4px 0}table.teil.s5{table-layout:fixed;font-size:13px}table.teil.s5 th,table.teil.s5 td{padding:6px 2px}table.teil.s5 th{font-size:12px}table.teil.s5 td:first-child{width:auto}table.teil.s5 th:first-child{width:28%}.alt{color:#b00020;border:1px solid currentColor;border-radius:4px;padding:0 5px;font-size:13px}table.teil{font-size:14px}table.teil th,table.teil td{padding:7px 4px;overflow-wrap:anywhere;hyphens:auto}.favs{display:flex;flex-wrap:wrap;gap:8px}.favs a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--mut);border-radius:6px}.wts{flex-basis:100%}.wts button{min-height:44px;margin:4px 6px 0 0;padding:0 12px;font:inherit;color:inherit;background:transparent;border:1px solid #ffffff88;border-radius:6px;cursor:pointer}.wts button[aria-pressed=true]{background:#fff;color:#0b3f8a;font-weight:700}#flow{border-left:4px solid var(--blue);padding-left:12px}td div+div{margin-top:4px}ul{padding-left:20px;margin:6px 0}a{color:var(--link)}
-textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--mut);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink)}.btn{min-height:44px;padding:0 18px;font:inherit;background:var(--blue);color:#fff;border:0;border-radius:6px;cursor:pointer}#file{height:auto;padding:8px 0;border:0}.off{display:flex;align-items:center;min-height:44px;font-size:18px;color:var(--mut)}.off::after{content:'○';font-size:12px;margin-left:5px}#impbar{margin-top:32px}[hidden]{display:none!important}
+tr.hit td{background:var(--hit)}.k{font-size:14px;color:var(--mut)}#teil{border:1px solid var(--line);border-radius:6px;padding:0 10px;margin:12px 0}#teil summary{width:auto;border:0;padding:10px 0}#video{width:100%;max-height:60vh;border-radius:6px;background:#000}a.btn{display:inline-flex;align-items:center;text-decoration:none}#news{display:flex;gap:10px;align-items:center;border:2px solid var(--btn);border-radius:6px;padding:8px 10px;margin:12px 0}#news[hidden]{display:none}#news p{margin:0;flex:1}.med{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:8px 0}.med.red,.med.no{border-left:6px solid #b3261e}.med.frei,.med.offen{border-left:6px solid #b7791f}.med p{margin:4px 0}table.teil.s5{table-layout:fixed;font-size:13px}table.teil.s5 th,table.teil.s5 td{padding:6px 2px}table.teil.s5 th{font-size:12px}table.teil.s5 td:first-child{width:auto}table.teil.s5 th:first-child{width:28%}.alt{color:var(--red);border:1px solid currentColor;border-radius:4px;padding:0 5px;font-size:13px}table.teil{font-size:14px}table.teil th,table.teil td{padding:7px 4px;overflow-wrap:anywhere;hyphens:auto}.favs{display:flex;flex-wrap:wrap;gap:8px}.favs a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--mut);border-radius:6px}.wts{flex-basis:100%}.wts button{min-height:44px;margin:4px 6px 0 0;padding:0 12px;font:inherit;color:inherit;background:transparent;border:1px solid #ffffff88;border-radius:6px;cursor:pointer}.wts button[aria-pressed=true]{background:#fff;color:#0b3f8a;font-weight:700}#flow{border-left:4px solid var(--btn);padding-left:12px}td div+div{margin-top:4px}ul{padding-left:20px;margin:6px 0}a{color:var(--link)}
+textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--mut);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink)}.btn{min-height:44px;padding:0 18px;font:inherit;background:var(--btn);color:#fff;border:0;border-radius:6px;cursor:pointer}#file{height:auto;padding:8px 0;border:0}.off{display:flex;align-items:center;min-height:44px;font-size:18px;color:var(--mut)}.off::after{content:'○';font-size:12px;margin-left:5px}#impbar{margin-top:32px}[hidden]{display:none!important}
 footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--mut)}footer p{max-width:85ch;margin:0 0 8px}
 @media(max-width:560px){dl{grid-template-columns:minmax(0,1fr)}dt{border:0;padding-bottom:0}dd{padding-top:2px}}@media print{header,.back,footer,#down{display:none}}
 </style></head><body>
 <header><div class="in"><h1><a href="#liste">Nierendosis nach Fachinformation</a></h1>
-<details id="calc"><summary>Nierenfunktion berechnen</summary>
+<details id="calc"><summary><span id="calct">Nierenfunktion berechnen</span></summary>
 <div class="f">
 <div><label for="sex">Geschlecht (Formel)</label><select id="sex"><option value="">Wählen</option><option value="m">männlich</option><option value="w">weiblich</option></select></div>
 <div><label for="age">Alter (Jahre)</label><input id="age" inputmode="numeric" autocomplete="off"></div>
@@ -59,7 +59,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;c
 <label><input type="radio" name="rrt" id="r3" value="crrt"><span>CVVH / CVVHD(F)</span></label>
 <label><input type="radio" name="rrt" id="r4" value="sled"><span>SLED</span></label></div></fieldset>
 <div class="f" id="effbox" hidden style="margin-top:12px"><div><label for="eff">Effluatrate</label><div class="u"><input id="eff" inputmode="decimal" autocomplete="off"><select id="effu" aria-label="Einheit Effluat"><option value="kg">ml/kg/h</option><option value="l">l/h</option></select></div></div>
-<div><label for="uo">Urin in 24 h (ml)</label><input id="uo" inputmode="numeric" autocomplete="off"></div></div></details>
+<div><label for="uo">Urin in 24 h (ml)</label><input id="uo" inputmode="numeric" autocomplete="off"></div></div><button type="button" id="calcok" class="btn">Fertig</button></details>
 <div id="out" aria-live="polite"></div><p id="msg"></p></div></header>
 <main class="in" id="top"><div id="news" role="status" hidden><p><b>Neu:</b> <span id="newstext"></span> <a href="#plan" id="newsgo">Ausprobieren</a></p><button type="button" id="newsok" class="btn">Verstanden</button></div><section id="home"><p class="lead">Nierendosierung für Erwachsene nach Fachinformation, plus Teilen, Mörsern, Sonde.</p>
 <p id="planlink" hidden><a class="btn" href="#plan">Medikationsplan scannen</a></p><div id="fav"></div><h2>Arzneistoffliste</h2><p id="count" class="k"></p><input id="q" type="search" placeholder="Wirkstoff oder Handelsname" aria-label="Suche"><nav id="az" aria-label="Buchstaben"></nav><div id="list"></div></section>
@@ -105,15 +105,16 @@ function kidney(p){ // p: sex,age,kg,cm,cr (mg/dl),wt; Formeln: Cockcroft-Gault 
   return o;
 }
 const lim=(x,v,s)=>{if(x===null)return true;const st=typeof x==='string',n=st?+x.slice(1):x;return s>0?(st?v>n:v>=n):(st?v<n:v<=n)};
+const rowsAt=(d,u)=>d.rows.map((r,i)=>lim(r[0],u,1)&&lim(r[1],u,-1)?i:-1).filter(i=>i>=0),between=(d,v)=>!d.pts&&!rowsAt(d,v).length;
 // Trifft kein Bereich (z. B. 25,6 zwischen "10–25" und "26–50"), wird abgerundet: zur stärkeren Einschränkung hin.
 function hits(d,v){
   if(v==null||!d.rows)return[];
   if(d.pts){const n=d.rows.map(r=>r[0]);if(v>n[0]||v<n[n.length-1])return[];
     const up=Math.min(...n.filter(x=>x>=v)),dn=Math.max(...n.filter(x=>x<=v));return n.map((x,i)=>x===up||x===dn?i:-1).filter(i=>i>=0)}
-  const m=u=>d.rows.map((r,i)=>lim(r[0],u,1)&&lim(r[1],u,-1)?i:-1).filter(i=>i>=0);
+  const m=u=>rowsAt(d,u);
   const a=m(v);return a.length?a:m(d.b==='scr'?Math.round(v):Math.floor(v));
 }
-if(typeof module!=='undefined')module.exports={num,kidney,hits,lim};
+if(typeof module!=='undefined')module.exports={num,kidney,hits,lim,between};
 
 // Medikationsplan (BMP): Wirkstoffe aus dem Plan den Einträgen der App zuordnen. Reine Funktionen, keine Speicherung.
 const bmpNorm=s=>String(s||'').toLowerCase().replace(/\(.*?\)/g,' ').replace(/ (i\.v\.|i\.v\.\/s\.[cl]\.|oral|retard|inhalativ)(?= |$)/g,' ').replace(/[^a-zäöüß0-9/]/g,'');
@@ -192,6 +193,7 @@ function result(d,s){
   const h=hits(d,v);w=`${UN[d.b].replace(/, .*/,'')} ${de(v,1)} ${UN[d.b].replace(/.*?, /,'')}`;
   if(!h.length)return{t:d.pts&&v>d.rows[0][0]?'Oberhalb der Stützpunkte, siehe Standarddosis':'Wert liegt in keiner Stufe der Fachinformation',st:'gap',w,h};
   if(d.pts)return{t:h.map(i=>`bei ${d.rows[i][2]}: ${d.rows[i][4]}`).join('|'),st:'red',w,h};
+  if(h.length===1&&between(d,v))w+=', zwischen zwei Stufen, '+(d.b==='scr'?'gerundet':'abgerundet');
   if(h.length>1)return{t:h.map(i=>`${d.rows[i][2]}: ${d.rows[i][4]}`).join('|'),st:'red',w:w+', Grenzwert zweier Stufen',h};
   return{t:d.rows[h[0]][4],st:d.rows[h[0]][3],w,h};
 }
@@ -215,7 +217,7 @@ function favs(){
 }
 let cur='',letter='';
 // Änderungen an der App selbst (Uhrzeit Europe/Berlin); Wirkstoffstände gehören nicht hinein
-const APP=[['2026-12-26 16:45','Einleitungstext gekürzt'],['2026-12-26 10:45','Weitere FDA-Angaben (USA) ergänzt'],['2026-12-25 11:30','FDA-Angaben für Nitrofurantoin und Maraviroc ergänzt'],['2026-12-25 10:55','Hinweis oben bei größeren Neuerungen, Schrift im Scanner-Button mittig'],['2026-12-25 10:45','Scanner: Freitext aus dem Medikationsplan wird nicht mehr angezeigt'],['2026-12-25 10:35','FDA-Angaben (USA) unter „Weitere Quellen“'],['2026-12-25 10:20','Neu: Medikationsplan scannen und mit der Nierenfunktion abgleichen. Besonderer Dank für die Idee an A.K. : )'],['2026-12-25 10:05','Weitere Quellen jetzt auch bei einzelnen Nicht-Antibiotika'],['2026-12-25 09:55','Kleinere Textdatei'],['2026-12-25 09:38','Beschriftung „.txt einfügen“'],['2026-12-25 09:35','Hinweis beim txt einfügen: reinen Text kopieren und einfügen'],['2026-12-25 09:40','PUREN als weitere Liste (mit Sondengabe)'],['2026-12-25 09:30','Kerbe zählt nicht mehr als „teilbar“'],['2026-12-25 09:20','Teilen, Mörsern und Sonde als Kurzstatus oben zum Aufklappen'],['2026-12-25 09:15','Neuer Abschnitt „Teilen und Mörsern“ auf der Wirkstoffseite (perorale Präparate)'],['2026-12-24 23:09','SLED, Effluatrate, CrCl-Vergleich nach Gewicht, Zielspiegel und Aufsättigung, Favoriten'],['2026-12-24 22:28','Neuer Abschnitt „Weitere Quellen“ auf der Wirkstoffseite (Antiinfektiva)'],['2026-12-23 14:26','Erste Version der App'],['2026-12-23 15:18','Button „txt einfügen“, Datei oder Zwischenablage'],['2026-12-23 15:28','Neues App-Symbol (Niere)'],['2026-12-23 16:00','„txt einfügen“ nach dem Laden unter der Liste'],['2026-12-23 16:03','Button zum Springen ans Seitenende'],['2026-12-23 19:48','Weißer Button im Kopf entfernt, Update-Historie ergänzt'],['2026-12-23 20:44','Installationsanleitung für iPhone und Android ergänzt'],['2026-12-23 20:46','Anleitung steht ganz oben, solange keine txt geladen ist']];
+const APP=[['2026-12-26 17:00','Dosistabelle vor der Kinetik, Ergebnis farbig nach Status, CrCl mit Nachkommastelle und Hinweis bei Werten zwischen zwei Stufen, Listenposition bleibt erhalten, Rechner klappt auf eine Zeile ein, Suche nach Wortteilen, Dunkelmodus und Umbrüche verbessert'],['2026-12-26 16:45','Einleitungstext gekürzt'],['2026-12-26 10:45','Weitere FDA-Angaben (USA) ergänzt'],['2026-12-25 11:30','FDA-Angaben für Nitrofurantoin und Maraviroc ergänzt'],['2026-12-25 10:55','Hinweis oben bei größeren Neuerungen, Schrift im Scanner-Button mittig'],['2026-12-25 10:45','Scanner: Freitext aus dem Medikationsplan wird nicht mehr angezeigt'],['2026-12-25 10:35','FDA-Angaben (USA) unter „Weitere Quellen“'],['2026-12-25 10:20','Neu: Medikationsplan scannen und mit der Nierenfunktion abgleichen. Besonderer Dank für die Idee an A.K. : )'],['2026-12-25 10:05','Weitere Quellen jetzt auch bei einzelnen Nicht-Antibiotika'],['2026-12-25 09:55','Kleinere Textdatei'],['2026-12-25 09:38','Beschriftung „.txt einfügen“'],['2026-12-25 09:35','Hinweis beim txt einfügen: reinen Text kopieren und einfügen'],['2026-12-25 09:40','PUREN als weitere Liste (mit Sondengabe)'],['2026-12-25 09:30','Kerbe zählt nicht mehr als „teilbar“'],['2026-12-25 09:20','Teilen, Mörsern und Sonde als Kurzstatus oben zum Aufklappen'],['2026-12-25 09:15','Neuer Abschnitt „Teilen und Mörsern“ auf der Wirkstoffseite (perorale Präparate)'],['2026-12-24 23:09','SLED, Effluatrate, CrCl-Vergleich nach Gewicht, Zielspiegel und Aufsättigung, Favoriten'],['2026-12-24 22:28','Neuer Abschnitt „Weitere Quellen“ auf der Wirkstoffseite (Antiinfektiva)'],['2026-12-23 14:26','Erste Version der App'],['2026-12-23 15:18','Button „txt einfügen“, Datei oder Zwischenablage'],['2026-12-23 15:28','Neues App-Symbol (Niere)'],['2026-12-23 16:00','„txt einfügen“ nach dem Laden unter der Liste'],['2026-12-23 16:03','Button zum Springen ans Seitenende'],['2026-12-23 19:48','Weißer Button im Kopf entfernt, Update-Historie ergänzt'],['2026-12-23 20:44','Installationsanleitung für iPhone und Android ergänzt'],['2026-12-23 20:46','Anleitung steht ganz oben, solange keine txt geladen ist']];
 // Ohne geladene Inhalte steht die Anleitung offen ganz oben, sonst unten im Fuß
 function placeHelp(){
   const h=$('help'),has=DRUGS.length>0;
@@ -229,12 +231,14 @@ let S=[],L1=new Set();
 function refresh(){
   history_();
   S=[...DRUGS.map(d=>({n:d.n,a:d.a||'',id:d.id})),...OFFEN.map(n=>({n,a:''}))].sort((a,b)=>a.n.localeCompare(b.n,'de'));
+  for(const d of S)d.s=norm(d.n+' '+d.a);
   L1=new Set(S.map(d=>d.n[0].toUpperCase()));
 }
+const norm=t=>t.toLowerCase().replace(/[äöüß]/g,c=>({ä:'ae',ö:'oe',ü:'ue',ß:'ss'}[c])).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function list(){
-  const q=$('q').value.toLowerCase().trim(),first=d=>d.n[0].toUpperCase();
+  const q=norm($('q').value).split(/[^a-z0-9]+/).filter(Boolean),first=d=>d.n[0].toUpperCase();
   $('az').innerHTML=`<button type="button" class="all" data-l="" aria-pressed="${!letter}">Liste A–Z</button>`+[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(c=>L1.has(c)?`<button type="button" data-l="${c}" aria-pressed="${c===letter}">${c}</button>`:`<span>${c}</span>`).join('');
-  const m=S.filter(d=>q?(d.n+' '+d.a).toLowerCase().includes(q):!letter||first(d)===letter);
+  const m=S.filter(d=>q.length?q.every(t=>d.s.includes(t)):!letter||first(d)===letter);
   $('count').textContent=`${DRUGS.length} Wirkstoffe erfasst. ${OFFEN.length} grau mit ○: noch nicht erfasst, also keine Aussage, ob angepasst werden muss.`;
   $('list').innerHTML=[...new Set(m.map(first))].map(c=>`<div class="let"><b>${c}</b><div>${m.filter(d=>first(d)===c).map(d=>d.id?`<a href="#${d.id}">${esc(d.n)}</a>`:`<span class="off" title="noch nicht erfasst">${esc(d.n)}</span>`).join('')}</div></div>`).join('')||'<p>Kein Wirkstoff gefunden. Er ist noch nicht in der Sammlung.</p>';
 }
@@ -255,27 +259,34 @@ function detail(s){
   const r=(s.k.crcl||s.k.gfr||s.k.scr||s.r||s.err)?result(d,s):null,hit=r&&r.h||[],p=PK[d.id]||{},f=(t,v,no='Nicht angegeben')=>`<dt>${t}</dt><dd${v?'':' class="nil"'}>${esc(v||no)}${v&&/\[\d\]/.test(v)?'':' [1]'}</dd>`;
   const html=`<a class="back" href="#liste">Zurück zur Liste</a><h2 style="margin-top:20px">${esc(d.n)}</h2><button type="button" id="favbtn" class="btn" aria-pressed="${FAV.includes(d.id)}">${FAV.includes(d.id)?'★ Favorit':'☆ Als Favorit merken'}</button>`+
   teilBox(d)+
-  (r?`<div id="ans" class="${r.st}"><small>${esc([r.w,ST[r.st]].filter(Boolean).join(' · '))}</small><p>${r.t.split('|').map(esc).join('<br>')}</p></div>`:'')+flow(d,s)+
-  `<dl>${f('Halbwertszeit',p.h)}${f('Unverändert im Urin*',p.u)}${f('Aktive Metaboliten',p.m)}${f('UAW an Niere und Harnwegen',p.w)}${f('UAW und Warnungen bei Niereninsuffizienz',p.n)}${f('Kinetik bei Niereninsuffizienz und Dialyse',p.s)}${f('Renale Kontraindikation',p.k,'Keine genannt')}</dl><p class="k">* Ein Q0-Wert steht nicht in den Fachinformationen und ist deshalb nicht angegeben.</p>`+
+  (r?`<div id="ans" class="${r.st}"><small>${ST[r.st]?`<b class="st">${ST[r.st][0].toUpperCase()+ST[r.st].slice(1)}</b>`:''}${esc(r.w||'')}</small><p>${r.t.split('|').map(esc).join('<br>')}</p></div>`:'')+flow(d,s)+
   `<section class="sec"><h3>Klinisches Management</h3><p><b>Standard:</b> ${esc(d.norm)}</p>`+
   (d.rows?`<table><thead><tr><th>${UN[d.b]}</th><th>Dosis</th></tr></thead><tbody>${d.rows.map((x,i)=>`<tr class="${x[3]}${hit.includes(i)?' hit':''}"><td>${esc(x[2])}</td><td>${lines(x[4])}</td></tr>`).join('')}</tbody></table>`:`<p><b>Bei Nierenfunktionsstörung:</b> ${d.gen[1].split('|').map(esc).join('; ')}</p><p class="k">Die Fachinformation nennt keine GFR-Stufen.</p>`)+
-  `<h4>Nierenersatzverfahren</h4><table><tbody>${Object.keys(RN).map(k=>{const x=d[k]||['gap','Keine Angabe in der Fachinformation'];return`<tr class="${x[0]}${s.r===k?' hit':''}"><td>${RN[k]}</td><td>${esc(x[1])}</td></tr>`}).join('')}</tbody></table>`+
+  `<h4>Nierenersatzverfahren</h4><table class="rrt"><tbody>${Object.keys(RN).map(k=>{const x=d[k]||['gap','Keine Angabe in der Fachinformation'];return`<tr class="${x[0]}${s.r===k?' hit':''}"><td>${RN[k].replace('dialyse','\u00addialyse')}</td><td>${esc(x[1])}</td></tr>`}).join('')}</tbody></table>`+
   (d.notes?`<h4>Hinweise</h4><ul>${d.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:'')+
   (d.tdm?`<h4>Spiegel und Aufsättigung</h4><ul>${d.tdm.map(t=>`<li><b>${esc(t[0])}:</b> ${esc(t[1])} <a href="${esc(t[2])}" target="_blank" rel="noopener">Quelle</a></li>`).join('')}</ul>`:'')+
   (d.lit?`<h4>Weitere Quellen, nicht aus der Fachinformation</h4><ul>${d.lit.map(l=>`<li><a href="${esc(l[2])}" target="_blank" rel="noopener">${esc(l[0])}</a>: ${esc(l[1])}</li>`).join('')}</ul><p class="k">Dosen dort können über die Zulassung hinausgehen. Maschinell ausgelesen, vor Anwendung in der Quelle prüfen.</p>`:'')+
   `</section>`+
+  `<section class="sec"><h3>Kinetik und Nebenwirkungen</h3><dl>${f('Halbwertszeit',p.h)}${f('Unverändert im Urin*',p.u)}${f('Aktive Metaboliten',p.m)}${f('UAW an Niere und Harnwegen',p.w)}${f('UAW und Warnungen bei Niereninsuffizienz',p.n)}${f('Kinetik bei Niereninsuffizienz und Dialyse',p.s)}${f('Renale Kontraindikation',p.k,'Keine genannt')}</dl><p class="k">* Ein Q0-Wert steht nicht in den Fachinformationen und ist deshalb nicht angegeben.</p></section>`+
   `<section class="sec"><h3>Referenzen</h3><ol>${d.src.map(x=>`<li><a href="${esc(x[2])}" target="_blank" rel="noopener">${/^EMA/.test(x[0])?'':'Fachinformation '}${esc(x[0])}</a>${x[1]?', '+esc(/Kopie/.test(x[1])?x[1]:'Stand '+x[1]):''}</li>`).join('')}</ol></section>`;
   if($('det').dataset.h!==html){const offen=$('det').querySelector('#teil')?.open&&$('det').dataset.id===d.id;$('det').dataset.h=html;$('det').dataset.id=d.id;$('det').innerHTML=html;if(offen)$('teil').open=true}
 }
+// Eingeklappter Rechner: Werte in einer Zeile
+function calcLine(s){
+  if(s.err)return'Eingabe prüfen';
+  const k=s.k,w={ist:'Istgewicht',ideal:'Idealgewicht',adj:'angepasstes Gewicht'}[s.p.wt];
+  return[k.crcl?`CrCl ${de(k.crcl,1)} ml/min (${k.man?'direkt':w})`:k.gfr?`eGFR ${de(k.gfr,1)}`:'',s.r?RN[s.r]||'SLED':''].filter(Boolean).join(' · ');
+}
 function draw(){
   const s=patient(),k=s.k,o=[];
-  if(k.crcl)o.push(`<div><b>${de(k.crcl)}</b> ml/min CrCl${k.man?' (direkt)':''}</div>`);
-  if(k.crcl173)o.push(`<div><b>${de(k.crcl173)}</b> CrCl pro 1,73 m²</div>`);
-  if(k.gfr)o.push(`<div><b>${de(k.gfr)}</b> eGFR CKD-EPI</div>`);
+  if(k.crcl)o.push(`<div><b>${de(k.crcl,1)}</b> ml/min CrCl${k.man?' (direkt)':''}</div>`);
+  if(k.crcl173)o.push(`<div><b>${de(k.crcl173,1)}</b> CrCl pro 1,73 m²</div>`);
+  if(k.gfr)o.push(`<div><b>${de(k.gfr,1)}</b> eGFR CKD-EPI</div>`);
   if(k.ibw&&s.p.cr&&s.p.age&&s.p.sex&&!k.man){
-    o.push('<div class="wts">CrCl nach Gewicht: '+[['ist','Ist'],['ideal','Ideal'],['adj','Angepasst']].map(([w,t])=>{const c=kidney({...s.p,wt:w}).crcl;return c?`<button type="button" data-w="${w}" aria-pressed="${s.p.wt===w}">${t} ${de(c)}</button>`:''}).join('')+'</div>');
+    o.push('<div class="wts">CrCl nach Gewicht: '+[['ist','Ist'],['ideal','Ideal'],['adj','Angepasst']].map(([w,t])=>{const c=kidney({...s.p,wt:w}).crcl;return c?`<button type="button" data-w="${w}" aria-pressed="${s.p.wt===w}">${t} ${de(c,1)}</button>`:''}).join('')+'</div>');
   }
   $('effbox').hidden=s.r!=='crrt';
+  const zu=!$('calc').open,kurzwert=calcLine(s);$('calct').textContent=zu&&kurzwert?kurzwert+' · Ändern':'Nierenfunktion berechnen';$('out').hidden=zu;
   {const h=o.join('');if($('out').dataset.h!==h){$('out').dataset.h=h;$('out').innerHTML=h}}$('msg').textContent=s.m.join(' ');detail(s);if(WEB)planDraw(s);
 }
 // Medikationsplan: nur im Arbeitsspeicher
@@ -367,19 +378,24 @@ if(WEB){
   $('planreset').addEventListener('click',()=>{PLAN=null;$('planmsg').textContent='';$('reset').click()});
   addEventListener('pagehide',camStop);document.addEventListener('visibilitychange',()=>{if(document.hidden)camStop()});
 }
-// Einmaliger Hinweis bei größeren Neuerungen: für die nächste nur id und text ändern
-const NEWS={id:'2026-12-medplan',text:'Medikationsplan scannen und mit der Nierenfunktion abgleichen.'},NKEY='nierendosis-news';
+// Einmaliger Hinweis bei größeren Neuerungen: für die nächste id und text ändern, go = Link für „Ausprobieren“ oder leer
+const NEWS={id:'2026-12-aufbau',text:'Dosistabelle steht jetzt oben, das Ergebnis ist farbig nach Status, die Suche findet auch „pip taz“.',go:''},NKEY='nierendosis-news';
 let SEEN='';try{SEEN=localStorage.getItem(NKEY)}catch{}
 function newsDone(){SEEN=NEWS.id;try{localStorage.setItem(NKEY,SEEN)}catch{}$('news').hidden=true}
-function route(){const x=location.hash.slice(1),pl=x==='plan'&&WEB&&DRUGS.length>0;cur=DRUGS.some(d=>d.id===x)?x:'';if(!pl)camStop();$('plan').hidden=!pl;$('planlink').hidden=!(WEB&&DRUGS.length);$('news').hidden=!(WEB&&DRUGS.length)||pl||SEEN===NEWS.id;$('newstext').textContent=NEWS.text;if(pl&&SEEN!==NEWS.id)newsDone();$('home').hidden=!!cur||pl;$('det').hidden=!cur;list();favs();draw();if(WEB)panel(!DRUGS.length);if(pl)$('impbar').hidden=true;if(cur&&PLAN)$('det').querySelector('.back').href='#plan',$('det').querySelector('.back').textContent='Zurück zum Medikationsplan';if(cur||pl)$(cur?'det':'plan').scrollIntoView();else scrollTo(0,0)}
+let LY=null;history.scrollRestoration='manual';
+function route(){const war=!$('home').hidden,y=scrollY-$('top').offsetTop,x=location.hash.slice(1),pl=x==='plan'&&WEB&&DRUGS.length>0;cur=DRUGS.some(d=>d.id===x)?x:'';if(war)LY=(cur||pl)&&y>0?y:null;if(cur&&calcLine(patient()))$('calc').open=false;if(!pl)camStop();$('plan').hidden=!pl;$('planlink').hidden=!(WEB&&DRUGS.length);$('news').hidden=!(WEB&&DRUGS.length)||pl||SEEN===NEWS.id;$('newstext').textContent=NEWS.text;$('newsgo').hidden=!NEWS.go;if(NEWS.go)$('newsgo').href=NEWS.go;if(pl&&NEWS.go==='#plan'&&SEEN!==NEWS.id)newsDone();$('home').hidden=!!cur||pl;$('det').hidden=!cur;list();favs();draw();if(WEB)panel(!DRUGS.length);if(pl)$('impbar').hidden=true;if(cur&&PLAN)$('det').querySelector('.back').href='#plan',$('det').querySelector('.back').textContent='Zurück zum Medikationsplan';if(cur||pl)$(cur?'det':'plan').scrollIntoView();else scrollTo(0,LY===null?0:LY+$('top').offsetTop)}
 $('out').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(b){$('wt').value=b.dataset.w;draw()}});
 $('det').addEventListener('click',e=>{if(!e.target.closest('#favbtn'))return;FAV=FAV.includes(cur)?FAV.filter(x=>x!==cur):[...FAV,cur];try{localStorage.setItem(FKEY,JSON.stringify(FAV))}catch{}draw();favs();$('favbtn').focus()});
 $('q').addEventListener('input',()=>{letter='';list()});
 $('az').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;letter=b.dataset.l;$('q').value='';list();$('az').querySelector(`[data-l="${letter}"]`).focus()});
 addEventListener('hashchange',route);
+document.querySelector('h1 a').addEventListener('click',()=>{LY=null;scrollTo(0,0)});
+$('calc').addEventListener('toggle',draw);
+$('calcok').addEventListener('click',()=>{$('calc').open=false;draw();$('calc').querySelector('summary').focus();if(!cur)scrollTo(0,0)});
 function jump(){const e=document.documentElement;$('down').hidden=$('home').hidden||scrollY+innerHeight>=e.scrollHeight-80}
 $('down').addEventListener('click',()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'}));
-addEventListener('scroll',jump,{passive:true});addEventListener('resize',jump);new ResizeObserver(jump).observe(document.body);
+let ruhe;function pfeil(){$('down').classList.remove('aus');clearTimeout(ruhe);ruhe=setTimeout(()=>$('down').classList.add('aus'),1500)}pfeil();
+addEventListener('scroll',()=>{jump();pfeil()},{passive:true});addEventListener('resize',jump);new ResizeObserver(jump).observe(document.body);
 for(const e of document.querySelectorAll('input,select')){e.addEventListener('input',draw);e.addEventListener('change',draw)}
 $('reset').addEventListener('click',()=>{PLAN=null;for(const i of['sex','age','kg','cm','cr','man','eff','uo'])$(i).value='';$('wt').value='ist';$('r0').checked=true;draw()});
 // Web-Fassung: Inhalte kommen aus einer eingefügten Textdatei und bleiben im Gerät gespeichert.
@@ -410,13 +426,13 @@ function load(t){
   use(o);
   try{localStorage.setItem(KEY,JSON.stringify(o));$('impmsg').textContent=''}
   catch{$('msg').textContent='Speichern nicht möglich. Die Inhalte gelten nur, bis die Seite geschlossen wird.'}
-  $('txt').value='';location.hash='liste';route();
+  $('txt').value='';LY=null;location.hash='liste';route();
 }
 if(WEB){
   try{const t=localStorage.getItem(KEY);if(t)use(parse(t))}catch{}
   $('apply').addEventListener('click',()=>load($('txt').value));
   $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(f)load(await f.text());e.target.value=''});
-  const openImp=()=>{panel(true);$('imp').scrollIntoView()};
+  const openImp=()=>{LY=null;panel(true);$('imp').scrollIntoView()};
   $('impopen').addEventListener('click',openImp);
   $('cancel').addEventListener('click',route);
   $('pick').addEventListener('click',()=>$('file').click());
